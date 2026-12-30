@@ -1,0 +1,1245 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Q-English</title>
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Q-English"><meta name="theme-color" content="#ffd23f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Comic+Neue:wght@400;700&family=Patrick+Hand&display=swap">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14142a);--ink:light-dark(#1b1b3a,#f1f0ff);--soft:light-dark(#5b5b78,#b9b8d6);--line:light-dark(#e4e3ef,#2c2c4a);--panel:light-dark(#f7f6fd,#1c1c36);--sun:light-dark(#ffd23f,#3a3110);--sunink:light-dark(#1b1b3a,#ffe27a);--ok:light-dark(#12a150,#3fd884);--okbg:light-dark(#e3f8ec,#123321);--bad:light-dark(#e8452c,#ff7a63);--badbg:light-dark(#fde8e4,#3a1712);--pri:light-dark(#2f3bd6,#8f98ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;margin:0;padding-bottom:90px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--sun);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+h1{font:800 clamp(32px,5vw,48px)/1.05 "Baloo Bhaijaan 2",Tajawal,sans-serif;margin:0;letter-spacing:-.01em;color:var(--sunink)}
+.ver{min-height:44px;margin-top:10px;padding:6px 16px;border-radius:22px;border:2px solid var(--sunink);background:transparent;color:var(--sunink);font:700 15px Tajawal,sans-serif;cursor:pointer}
+.ver[hidden]{display:none}
+.ver.new{background:var(--pri);border-color:var(--pri);color:#fff}
+.sub{margin:6px 0 0;color:var(--sunink);opacity:.85}
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;flex:1 1 420px;max-width:620px}
+.blk{border:0;border-radius:12px;padding:10px 6px 8px;color:#fff;font:inherit;cursor:pointer;text-align:center;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18);transition:transform .15s}
+.blk:hover{transform:translateY(-3px)}
+.blk.on{outline:3px solid var(--sunink);outline-offset:2px}
+.blk b{display:block;font:800 28px/1 "Baloo Bhaijaan 2",sans-serif}
+.blk span{font-size:13px}
+.tabs{display:flex;gap:8px;margin-top:22px}
+.tab{font:700 17px Tajawal,sans-serif;border:0;border-radius:12px 12px 0 0;padding:12px 22px;background:transparent;color:var(--sunink);cursor:pointer}
+.tab.on{background:var(--bg);color:var(--ink)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:16px;color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sticky{position:sticky;top:16px}
+h2{font:700 24px/1.2 "Baloo Bhaijaan 2",Tajawal,sans-serif;margin:0 0 14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input,select,textarea{font:16px Tajawal,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);border-color:transparent}
+textarea{min-height:76px;resize:vertical}
+.en{direction:ltr;text-align:left;font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;font:600 14px Tajawal,sans-serif;padding:9px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.opt input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+.hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+.btn{font:700 16px Tajawal,sans-serif;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--ink);color:var(--bg);min-height:44px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.go{background:var(--ok);color:#fff}
+.btn.del{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.err{color:var(--bad);font-size:14px;margin-top:8px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.count{color:var(--soft);font-size:14px;margin:0 0 10px}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--bg);border-right:6px solid var(--c,#999)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--panel);color:var(--soft)}
+.qt{font-size:19px;margin:0 0 8px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:flex-start}
+.op{font-size:15px;padding:3px 12px;border-radius:8px;border:1px solid var(--line)}
+.op.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.qa{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.qa button{font:600 14px Tajawal,sans-serif;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:36px}
+.qa .x{color:var(--bad)}
+.empty{text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
+.empty b{display:block;font:700 22px "Baloo Bhaijaan 2",sans-serif;color:var(--ink);margin-bottom:6px}
+.quiz{max-width:760px;margin:0 auto}
+.card{background:var(--bg);border:2px solid var(--ink);border-radius:22px;padding:clamp(20px,4vw,40px);box-shadow:8px 8px 0 var(--sun)}
+.prog{height:10px;background:var(--panel);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.qbig{font:700 clamp(26px,4.4vw,38px)/1.25 "Baloo Bhaijaan 2",sans-serif;margin:8px 0 24px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ch{font:600 22px "Baloo Bhaijaan 2",sans-serif;padding:16px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;direction:ltr;min-height:64px}
+.ch:hover:not(:disabled){border-color:var(--pri)}
+.ch.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ch.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:18px;font-weight:700;font-size:18px;min-height:28px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.score{font:800 clamp(64px,12vw,110px)/1 "Baloo Bhaijaan 2",sans-serif;text-align:center;margin:10px 0}
+.center{text-align:center}
+.review{margin-top:20px;text-align:start}
+.review li{margin-bottom:8px}
+.fld{position:relative}
+.fld textarea,.fld input{padding-right:12px;padding-left:52px}
+.mic{position:absolute;left:6px;top:6px;width:40px;height:40px;border-radius:10px;border:0;background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.opt .fld{flex:1}
+.mic svg{width:20px;height:20px}
+.mic.live{background:var(--bad);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--bad) 25%,transparent)}}
+.nomic .mic,.nomic .fmic,.quizmode .fmic{display:none}
+.fmic{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:6px;padding:0 18px 0 14px;height:56px;border-radius:28px;border:0;background:var(--pri);color:#fff;font:700 16px Tajawal,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.fmic svg{width:24px;height:24px}
+.fmic.live{background:var(--bad);animation:pulse 1.2s infinite}
+.fdict{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;max-width:520px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.nomic .fld textarea,.nomic .fld input{padding-left:12px}
+.dict{font-size:13px;color:var(--pri);min-height:20px;margin-top:6px;direction:ltr;text-align:left}
+.selbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:14px}
+.selbar button{font:600 14px Tajawal,sans-serif;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.selbar b{color:var(--pri)}
+.q{position:relative}
+.pick{position:absolute;left:12px;top:12px;width:22px;height:22px;accent-color:var(--pri)}
+.q .chips{padding-left:30px}
+.q.sel{background:color-mix(in srgb,var(--pri) 7%,var(--bg))}
+.xgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+.tpls{display:grid;grid-template-columns:1fr;gap:8px}
+.tpl{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.tpl input{width:20px;height:20px;margin-top:3px;accent-color:var(--pri)}
+.tpl.on{border-color:var(--pri)}
+.tpl small{display:block;color:var(--soft)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:12px}
+.chk input{width:20px;height:20px;accent-color:var(--pri)}
+.prevwrap{background:#e9e8f0;border-radius:16px;padding:16px;overflow:auto;max-height:80vh}
+.paper{background:#fff;color:#000;width:100%;max-width:794px;margin:0 auto;padding:40px 44px;font:15px/1.6 "Times New Roman",Tajawal,serif;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.paper .ar{direction:rtl;text-align:right;font-family:Tajawal,Arial,sans-serif}
+.paper table.hd{width:100%;border-collapse:collapse;margin-bottom:6px;font-family:Tajawal,Arial,sans-serif;font-size:14px}
+.paper table.hd td{vertical-align:top;padding:2px 4px}
+.paper h3{text-align:center;font:700 20px Tajawal,Arial,sans-serif;margin:8px 0;direction:rtl}
+.paper .info{border:1.5px solid #000;padding:6px 10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;direction:rtl;font-family:Tajawal,Arial,sans-serif;font-size:14px;margin-bottom:14px}
+.paper .sec{direction:ltr;text-align:left;margin-top:14px;break-inside:avoid-page}
+.paper .sec h4{font:700 16px "Times New Roman",serif;margin:0 0 6px;display:flex;justify-content:space-between}
+.paper ol{margin:0;padding-left:26px}
+.paper li{margin-bottom:8px;break-inside:avoid}
+.paper .abcd{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:2px}
+.paper .foot{text-align:center;margin-top:24px;font-weight:700}
+.paper .key{break-before:page;page-break-before:always;margin-top:30px;border-top:2px dashed #000;padding-top:14px}
+/* ---- exam template (same layout as the school's mid-year paper) ---- */
+.tgrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+.tview{display:none;margin-bottom:14px}
+.ted .panel{margin-bottom:12px}
+.eshd{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.eshd b{font:800 22px "Baloo Bhaijaan 2",sans-serif;color:#c00000}
+.eshd .sp{flex:1}
+.eshd button,.erow .edel{font:600 14px Tajawal,sans-serif;min-width:36px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.eshd button.x,.erow .edel{color:var(--bad)}
+.eshd button:disabled{opacity:.35}
+.erow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.erow .n{font-weight:700;width:20px;text-align:center;flex:none;color:var(--soft)}
+.erow input,.erow select{padding:8px 10px}
+.erow select{width:78px;flex:none}
+.erow{flex-wrap:wrap}
+.erow .w2{flex:1 1 55%}.erow .w1{flex:1 1 28%}
+.eimg{flex:none;width:64px;height:48px;border:1.5px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-size:11px;color:var(--soft);cursor:pointer;overflow:hidden;margin:0;font-weight:600;background:var(--bg)}
+.eimg img{width:100%;height:100%;object-fit:cover}
+.tprev{background:#e9e8f0;border-radius:16px;padding:12px;overflow:hidden}
+.exam{background:#fff;color:#000;width:794px;margin:0 auto;padding:30px 32px 40px;font:15px/1.45 Calibri,Carlito,"Segoe UI",Arial,sans-serif;direction:ltr;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.exam .exh{width:100%;border-collapse:collapse;border:1.5px solid #000;border-bottom:1.5px dashed #000;color:#1f3864;font-size:14.5px}
+.exam .exh td{vertical-align:top;padding:6px 14px;width:31%}
+.exam .exh td.c{text-align:center;width:38%;border-left:1.5px dashed #000;border-right:1.5px dashed #000}
+.exam .exb{border:1.5px solid #000;border-top:0;padding:6px 6px 10px}
+.exam .esec{border:3px double #9a9a9a;padding:6px 12px 10px;margin-top:6px}
+.exam .eqt{display:flex;justify-content:space-between;gap:12px;color:#c00000;font-weight:700;font-size:16px;margin-bottom:6px}
+.exam .enote{margin-left:18px}
+.exam .epass{white-space:pre-wrap;margin:0 0 10px;text-align:justify}
+.exam .eli{margin:0 0 14px 22px;break-inside:avoid}
+.exam .ecols{columns:2;column-gap:30px}
+.exam .epw{overflow:hidden}
+.exam .epimg{float:right;width:170px;max-height:150px;object-fit:cover;margin:0 0 6px 12px;border-radius:6px}
+.exam .ear{direction:rtl;text-align:right;font-family:Tajawal,Arial,sans-serif;color:#00b050;font-size:14px;font-weight:700;margin:-2px 0 6px}
+.exam .efoot{display:flex;justify-content:flex-end;gap:110px;margin-top:22px;font-weight:700;font-size:16px}
+.exam .etch2{text-align:left}
+.exam .etch2 i{font-family:"Segoe Script","Comic Sans MS",cursive;font-weight:400;font-size:17px}
+/* monthly style (5th / 6th monthly exams) */
+.exam.s-monthly{font:600 15.5px/1.45 Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+.exam.s-monthly .exh{border:0;color:#000;font-weight:700;font-size:15.5px}
+.exam.s-monthly .exh td.c{border:0}
+.exam.s-monthly .estar{border-bottom:3px dotted #000;margin:2px 0 6px}
+.exam.s-monthly .exb{border:0;padding:0}
+.exam.s-monthly .esec{border:0;border-bottom:1.5px solid #000;margin:0;padding:6px 2px 8px}
+.exam.s-monthly .esec.hasub{border-bottom:0}
+.exam.s-monthly .eqt{color:#7030a0}
+.exam.s-monthly .emk{color:#00b050;white-space:nowrap}
+.exam.s-monthly .eno{color:#e00000}
+.exam.s-monthly .eli{margin:0 0 3px 0}
+.exam.s-monthly .ewords{color:#e00000;font-weight:700;margin-left:20px}
+.exam.s-monthly .emt{width:84%;margin:6px auto}
+.exam.s-monthly .emt th{color:#e00000;font-weight:700}
+.exam.s-monthly .emt td{padding:2px 10px}
+/* final exam style (4th grade, Arabic line under every question) */
+.exam.s-final4{border:5px double #4f81bd;padding:24px 28px 30px;font:15px/1.5 "Comic Sans MS","Segoe UI",Arial,sans-serif}
+.exam.s-final4 .exh{border:0;color:#000;font-weight:700}
+.exam.s-final4 .exh td.c{border:0}
+.exam.s-final4 .exh td.r{text-align:right}
+.exam.s-final4 .exb{border:0;border-top:2px solid #4f81bd;padding:0;margin-top:6px}
+.exam.s-final4 .esec{border:0;border-bottom:1px solid #4f81bd;margin:0;padding:8px 2px}
+.exam.s-final4 .esec.hasub{border-bottom:0}
+.exam.s-final4 .eqt{color:#4f81bd;margin-bottom:0}
+.exam.s-final4 .emk{color:#d93233;white-space:nowrap}
+.exam.s-final4 .eli{margin:0 0 6px 0}
+.exam.s-final4 .emt{width:80%;margin:6px auto}
+.exam.s-final4 .emt td{border:1px solid #000;padding:4px 10px}
+.exam.s-final4 .ewords{color:#d93233}
+.exam.s-final4 .efoot{color:#000}
+.exam .emt{width:100%;border-collapse:collapse;margin-top:4px}
+.exam .emt th{font-weight:400;color:#1f3864;border:1px solid #000;padding:2px 8px}
+.exam .emt td{border-left:1px solid #000;border-right:1px solid #000;padding:6px 12px 12px;width:50%}
+.exam .emt tr:last-child td{border-bottom:1px solid #000}
+.exam .ewords{margin:0 0 8px 40px}
+.exam .ecells{display:flex;flex-wrap:wrap;gap:14px 10px;margin:4px 0 4px 14px}
+.exam .ecell{width:122px;text-align:left}
+.exam .ecell img,.exam .eph{width:112px;height:84px;object-fit:cover;border-radius:10px;box-shadow:2px 3px 5px rgba(0,0,0,.35);display:block;margin-bottom:12px}
+.exam .eph{border:1.5px dashed #bbb;box-shadow:none}
+.exam .erw{text-align:center;margin:2px 0 6px}
+.exam .eline{border-bottom:1px dotted #000;height:26px;margin:0 20px}
+.exam .etch{color:#1aa3e8;font:700 15px "Times New Roman",serif;margin:28px 0 0;text-transform:uppercase}
+.exam .ekey{break-before:page;page-break-before:always;margin-top:30px;border-top:2px dashed #000;padding-top:12px}
+.pages .page{width:794px;height:1122px;overflow:hidden;position:relative;margin:0 auto 8px}
+.exam.page,.page .exb,.page .esec{position:relative}
+.pages .pglab{text-align:center;font:700 15px Tajawal,sans-serif;color:#555;margin:10px 0 6px}
+.page .ekey{break-before:auto;page-break-before:auto;margin:0;border:0;padding:0}
+.exam .ekh{text-align:center;margin:0;font-size:22px}
+.exam .eks{text-align:center;margin:0 0 14px;color:#555}
+.exam .ekey p{margin:6px 0}
+.pdfmode .pglab{display:none}
+@font-face{font-family:QAndika;src:url(fonts/Andika-Regular.ttf);font-weight:400}
+@font-face{font-family:QAndika;src:url(fonts/Andika-Bold.ttf);font-weight:700}
+@font-face{font-family:QComic;src:url(fonts/ComicNeue-Regular.ttf);font-weight:400}
+@font-face{font-family:QComic;src:url(fonts/ComicNeue-Bold.ttf);font-weight:700}
+@font-face{font-family:QHand;src:url(fonts/PatrickHand-Regular.ttf)}
+.fsel{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px;font-size:14px}
+.fsel label{display:flex;align-items:center;gap:6px}
+.fsel select{padding:4px 6px;border-radius:8px;border:1px solid #ccc;font:inherit}
+.exam.ff-andika .exb,.exam.ff-andika .ekey{font-family:QAndika,Andika,"Comic Sans MS",sans-serif}
+.exam.ff-comic .exb,.exam.ff-comic .ekey{font-family:QComic,"Comic Neue","Comic Sans MS",sans-serif}
+.exam.ff-hand .exb,.exam.ff-hand .ekey{font-family:QHand,"Patrick Hand","Segoe Print","Comic Sans MS",sans-serif}
+.exam.ff-calibri .exb,.exam.ff-calibri .ekey{font-family:Calibri,Carlito,sans-serif}
+.exam.ff-arial .exb,.exam.ff-arial .ekey{font-family:Arial,Arimo,Roboto,sans-serif}
+.exam.ff-times .exb,.exam.ff-times .ekey{font-family:"Times New Roman",Tinos,"Noto Serif",serif}
+.exam.fz-s .exb{font-size:13.5px}.exam.fz-s .exb .eqt{font-size:14.5px}
+.exam.fz-l .exb{font-size:17.5px}.exam.fz-l .exb .eqt{font-size:18px}
+.exam.fz-xl .exb{font-size:20px}.exam.fz-xl .exb .eqt{font-size:20px}
+.exam.dense .esec{padding-top:3px;padding-bottom:4px;margin-top:3px}
+.exam.dense .eqt{margin-bottom:2px}
+.exam.dense .eli{margin-bottom:5px}
+.exam.dense.s-monthly .eli,.exam.dense.s-final4 .eli{margin-bottom:1px}
+.exam.dense .eline{height:20px}
+.exam.dense .ecells{gap:6px 8px}
+.exam.dense .ecell img,.exam.dense .eph{width:96px;height:70px;margin-bottom:6px}
+.pdfmode .page{margin:0!important;box-shadow:none!important}
+.exam .epimg{height:140px}
+.exam .ekey p{margin:4px 0}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.tview{display:flex}.tgrid.ed .tpv,.tgrid.pv .ted{display:none}}
+@media(max-width:860px){.xgrid{grid-template-columns:minmax(0,1fr)}.paper{padding:22px 18px}.grid{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
+@media(max-width:600px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.choices{grid-template-columns:1fr}.tab{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){.blk,.prog i{transition:none}}
+.wdlg{position:fixed;inset:0;z-index:100;background:#0009;display:grid;place-items:center;padding:16px}.wdlg .panel{width:100%;max-width:420px;background:var(--bg);display:grid;gap:10px}.wdlg p{margin:0;overflow-wrap:anywhere}.wdlg .btn{text-align:center;text-decoration:none;margin:0;font-size:16px}
+.whint{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff;color:#1b1b3a;max-width:520px}
+body{-webkit-text-size-adjust:100%}button{touch-action:manipulation}
+</style>
+
+<div dir="rtl" lang="ar">
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1 dir="ltr">Q-English</h1>
+        <p class="sub">بنك أسئلة الإنجليزي للمرحلة الابتدائية ·<span id="total">0</span> سؤال محفوظ</p>
+        <button type="button" class="ver" id="ver" hidden></button>
+      </div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+    <nav class="tabs">
+      <button class="tab on" id="tab-bank" data-v="bank">الأسئلة</button>
+      <button class="tab" id="tab-tpl" data-v="tpl">امتحان بالقالب</button>
+      <button class="tab" id="tab-export" data-v="export">تصدير ورقة</button>
+      <button class="tab" id="tab-quiz" data-v="quiz">اختبار الطلاب</button>
+    </nav>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="note" id="status" hidden></div>
+
+    <section id="v-bank" class="grid">
+      <form class="panel sticky" id="form" autocomplete="off">
+        <h2 id="formTitle">سؤال جديد</h2>
+        <div class="row2">
+          <div><label for="f-grade">الصف</label><select id="f-grade"></select></div>
+          <div><label for="f-skill">المهارة</label><select id="f-skill"></select></div>
+        </div>
+        <label>نوع السؤال</label>
+        <div class="seg" id="f-type">
+          <button type="button" data-t="mcq">اختيار من متعدد</button>
+          <button type="button" data-t="tf">صح أو خطأ</button>
+          <button type="button" data-t="blank">أكمل الفراغ</button>
+        </div>
+        <label for="f-text">نص السؤال (بالإنجليزي)</label>
+        <div class="fld"><textarea id="f-text" class="en" placeholder="What color is the sky?"></textarea><button type="button" class="mic" data-for="f-text" title="إملاء صوتي بالإنجليزي" aria-label="إملاء صوتي"></button></div>
+        <div class="dict" id="dict"></div>
+        <p class="hint" id="blankHint" hidden>اكتب ___ مكان الكلمة الناقصة، مثل: I ___ a student.</p>
+        <div id="f-opts"></div>
+        <div class="err" id="f-err"></div>
+        <div class="acts">
+          <button class="btn go" type="submit" id="saveBtn">حفظ السؤال</button>
+          <button class="btn alt" type="button" id="cancelBtn" hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="filters">
+          <input id="s-text" placeholder="ابحث في الأسئلة…" class="en" style="direction:rtl;text-align:right">
+          <select id="s-grade"></select>
+          <select id="s-skill"></select>
+        </div>
+        <p class="count" id="count"></p>
+        <div class="selbar" id="selbar"></div>
+        <div id="list"></div>
+      </div>
+    </section>
+
+    <section id="v-export" class="xgrid" hidden>
+      <div class="panel">
+        <h2>قالب الورقة</h2>
+        <div class="tpls" id="tpls">
+          <label class="tpl"><input type="radio" name="tpl" value="exam" checked><span><b>امتحان رسمي</b><small>ترويسة الوزارة والمدرسة، اسم الطالب، الأسئلة مرقّمة Q1 Q2 Q3 مع الدرجات</small></span></label>
+          <label class="tpl"><input type="radio" name="tpl" value="quiz"><span><b>اختبار قصير</b><small>ترويسة مختصرة لاختبار يومي أو شهري</small></span></label>
+          <label class="tpl"><input type="radio" name="tpl" value="work"><span><b>ورقة عمل</b><small>Worksheet بدون درجات، للتدريب الصفي والواجب</small></span></label>
+        </div>
+        <div class="row2">
+          <div><label for="x-dir">المديرية</label><input id="x-dir" value="المديرية العامة للتربية"></div>
+          <div><label for="x-school">المدرسة</label><input id="x-school" value="مدرسة النور الابتدائية"></div>
+        </div>
+        <div class="row2">
+          <div><label for="x-title">عنوان الورقة</label><input id="x-title" value="امتحان نصف السنة"></div>
+          <div><label for="x-class">الصف</label><input id="x-class" value="الخامس الابتدائي"></div>
+        </div>
+        <div class="row2">
+          <div><label for="x-teacher">المعلم/ة</label><input id="x-teacher" value=""></div>
+          <div><label for="x-time">الزمن</label><input id="x-time" value="ساعة واحدة"></div>
+        </div>
+        <div class="row2">
+          <div><label for="x-date">التاريخ</label><input id="x-date" type="date"></div>
+          <div><label for="x-mark">درجة كل سؤال</label><input id="x-mark" type="number" min="0" step="0.5" value="2"></div>
+        </div>
+        <label for="x-src">الأسئلة</label>
+        <select id="x-src"><option value="sel">الأسئلة المحددة فقط</option><option value="filter">كل الأسئلة الظاهرة في القائمة</option></select>
+        <label class="chk"><input type="checkbox" id="x-key"> إضافة صفحة مفتاح الإجابة</label>
+        <label class="chk"><input type="checkbox" id="x-shuf"> خلط ترتيب الأسئلة</label>
+        <div class="acts">
+          <button class="btn go" id="x-pdf">تنزيل PDF</button>
+          <button class="btn" id="x-doc">تنزيل Word</button>
+        </div>
+        <div class="err" id="x-err"></div>
+      </div>
+      <div><p class="count" id="x-count"></p><div class="prevwrap"><div class="paper" id="paper"></div></div></div>
+    </section>
+
+    <section id="v-tpl" hidden>
+      <div class="seg tview" id="t-view"><button type="button" data-tv="ed" class="on">تحرير الأسئلة</button><button type="button" data-tv="pv">معاينة الورقة</button></div>
+      <div class="tgrid ed" id="t-grid">
+        <div class="ted" id="t-ed"></div>
+        <div class="tpv">
+          <div class="panel" style="margin-bottom:12px">
+            <label class="chk" style="margin-top:0"><input type="checkbox" id="t-key"> إضافة صفحة مفتاح الإجابة</label>
+            <label class="chk"><input type="checkbox" id="t-dense"> تقليل المسافات (حتى تتجمع الأسئلة بوجه واحد)</label>
+            <div class="fsel"><label>خط الأسئلة <select id="t-ff"></select></label><label>حجم الخط <select id="t-fz"><option value="s">صغير</option><option value="">عادي</option><option value="l">كبير</option><option value="xl">كبير جداً</option></select></label></div>
+            <div class="acts">
+              <button class="btn go" id="t-pdf">تنزيل PDF</button>
+              <button class="btn" id="t-doc">تنزيل Word</button>            </div>
+            <div class="err" id="t-err"></div>
+          </div>
+          <p class="count" id="t-pinfo" style="font-weight:700;color:var(--ink)"></p>
+          <div class="tprev" id="t-prev"><div class="pages" id="t-paper"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-quiz" class="quiz" hidden></section>
+  </div>
+</main>
+<div class="fdict" id="fdict" hidden></div>
+<button type="button" class="fmic" id="fmic" aria-label="إملاء صوتي في الخانة المحددة"></button>
+</div>
+
+<script src="web.js"></script>
+<script>
+/* Android bridge: file saving goes through the app; storage stays local (localStorage). */
+if(window.AndroidBridge)(function(){
+  function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){var s=String(r.result);ok(s.slice(s.indexOf(',')+1))};r.onerror=no;r.readAsDataURL(blob)})}
+  window.claude={use:function(name){
+    if(name==='downloads'&&window.AndroidBridge){
+      return Promise.resolve({save:function(o){return b64(o.data).then(function(d){
+        var r=window.AndroidBridge.save(o.filename,(o.data&&o.data.type)||'application/octet-stream',d);
+        if(r!=='ok')throw {code:'failed',message:r};
+      })}});
+    }
+    if(name==='dictation'&&window.AndroidBridge&&window.AndroidBridge.dictAvailable()){
+      var L={p:[],f:[],s:[]},act=false,each=function(a,v){a.forEach(function(f){try{f(v)}catch(e){}})};
+      window.__dictEvt=function(t,x){
+        if(t==='partial')each(L.p,{text:x});
+        else if(t==='final')each(L.f,{text:x});
+        else if(t==='listening'){act=true;each(L.s,{state:'listening'})}
+        else if(t==='idle'){act=false;each(L.s,{state:'idle',reason:x})}
+      };
+      return Promise.resolve({
+        onPartial:function(f){L.p.push(f)},onFinal:function(f){L.f.push(f)},onState:function(f){L.s.push(f)},
+        active:function(){return act},
+        start:function(o){act=true;window.AndroidBridge.dictStart((o&&o.language)||'en');return Promise.resolve()},
+        stop:function(){window.AndroidBridge.dictStop();return Promise.resolve()}
+      });
+    }
+    return Promise.resolve(null);
+  }};
+})();
+</script>
+<script>
+{
+const GRADES=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+const GCOL=['#ff5a36','#ff9f1c','#12a150','#0ea5b7','#2f3bd6','#8b3fd9'];
+const SKILLS={vocab:'مفردات',grammar:'قواعد',reading:'قراءة',spelling:'إملاء',phonics:'أصوات وحروف'};
+const TYPES={mcq:'اختيار من متعدد',tf:'صح أو خطأ',blank:'أكمل الفراغ'};
+const SAMPLES=[
+ {grade:1,skill:'vocab',type:'mcq',text:'What color is the banana?',options:['Red','Yellow','Blue','Green'],answer:1},
+ {grade:1,skill:'phonics',type:'mcq',text:'Which word starts with the letter B?',options:['Cat','Dog','Ball','Sun'],answer:2},
+ {grade:2,skill:'grammar',type:'tf',text:'"She are my sister." is correct.',options:['True','False'],answer:1},
+ {grade:2,skill:'vocab',type:'blank',text:'A cat says ___ .',options:[],answer:'meow'},
+ {grade:3,skill:'grammar',type:'mcq',text:'They ___ playing football now.',options:['is','am','are','be'],answer:2},
+ {grade:4,skill:'spelling',type:'mcq',text:'Choose the correct spelling:',options:['frend','friend','freind','frind'],answer:1},
+ {grade:5,skill:'grammar',type:'blank',text:'Yesterday I ___ (go) to school by bus.',options:[],answer:'went'},
+ {grade:6,skill:'reading',type:'tf',text:'"Tom wakes up at 7 and eats breakfast at 6." Tom eats breakfast after he wakes up.',options:['True','False'],answer:1}
+];
+const $=s=>document.querySelector(s);
+const MICSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const MIC=id=>`<button type="button" class="mic" data-for="${id}" title="إملاء صوتي بالإنجليزي" aria-label="إملاء صوتي">${MICSVG}</button>`;
+let dict=null,dl=null,micFor=null,sel=new Set();
+document.querySelectorAll('.mic').forEach(b=>b.innerHTML=MICSVG);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');
+
+let qs=[],canEdit=true,store=null,editing=null,ftype='mcq',fopts=['','','',''],fans=0,delAsk=null,gradeF=0,view='bank',quiz=null;
+
+/* ---------- storage ---------- */
+function localStore(){
+  const K='english-bank-local';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}};
+  const save=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+  let a=load();
+  const emit=()=>{save(a);qs=[...a].sort((x,y)=>y.createdAt-x.createdAt);render()};
+  setTimeout(emit,0);
+  return{
+    add:async d=>{a.push({...d,id:'l'+Date.now()+Math.random().toString(36).slice(2,6)});emit()},
+    put:async(id,d)=>{a=a.map(q=>q.id===id?{...d,id}:q);emit()},
+    del:async id=>{a=a.filter(q=>q.id!==id);emit()}
+  };
+}
+function status(t){const s=$('#status');s.textContent=t||'';s.hidden=!t}
+
+async function boot(){
+  render();
+  const c=window.claude;
+  document.body.classList.add('nomic');
+  if(c&&c.use){
+    c.use('dictation').then(d=>{if(!d)return;dict=d;document.body.classList.remove('nomic');initDict()}).catch(()=>{});
+    c.use('downloads').then(d=>{dl=d}).catch(()=>{});
+  }
+  const db=c&&c.use?await c.use('db'):null;
+  if(!db){store=localStore();return}
+  const user=await c.use('user');
+  if(user){try{const ok=await user.canEdit();if(ok===false)canEdit=false}catch(e){}}
+  const col=db.collection('questions');
+  store={
+    add:d=>col.doc().set(d),
+    put:(id,d)=>col.doc(id).set(d),
+    del:id=>col.doc(id).delete()
+  };
+  status('جارٍ تحميل الأسئلة…');
+  const timer=setTimeout(()=>status('تعذّر الوصول إلى قاعدة البيانات حالياً، قد تكون البيانات غير محدّثة.'),10000);
+  col.orderBy('createdAt','desc').onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){clearTimeout(timer);status('')}
+    qs=snap.docs.map(d=>({...d.data(),id:d.id}));
+    render();
+  },e=>{clearTimeout(timer);status('انقطع الاتصال بقاعدة البيانات. أعد فتح الصفحة لاحقاً.')});
+  render();
+}
+
+/* ---------- app version and update (Android app only) ---------- */
+if(window.AndroidBridge&&window.AndroidBridge.checkUpdate){
+  const v=$('#ver');
+  window.__updEvt=n=>{v.classList.toggle('new',!!n);v.textContent=n?'🔔 يوجد تحديث جديد ('+n+') - اضغط للتنزيل':'🔄 الإصدار '+window.AndroidBridge.version()+' - ابحث عن تحديث'};
+  window.__updEvt(window.AndroidBridge.updateReady());v.hidden=false;
+  v.addEventListener('click',()=>window.AndroidBridge.checkUpdate());
+}
+
+/* ---------- header ---------- */
+function renderShelf(){
+  $('#total').textContent=qs.length;
+  $('#shelf').innerHTML=GRADES.map((g,i)=>{
+    const n=qs.filter(q=>q.grade===i+1).length;
+    return `<button class="blk${gradeF===i+1?' on':''}" style="background:${GCOL[i]}" data-g="${i+1}" title="الصف ${g}"><b>${n}</b><span>${g}</span></button>`;
+  }).join('');
+}
+$('#shelf').addEventListener('click',e=>{
+  const b=e.target.closest('.blk');if(!b)return;
+  const g=+b.dataset.g;gradeF=gradeF===g?0:g;$('#s-grade').value=gradeF;
+  if(view==='quiz'&&quiz&&quiz.stage==='setup'){quiz.grade=gradeF;}
+  render();
+});
+
+/* ---------- form ---------- */
+const opt=(v,t)=>`<option value="${v}">${t}</option>`;
+$('#f-grade').innerHTML=GRADES.map((g,i)=>opt(i+1,'الصف '+g)).join('');
+$('#f-skill').innerHTML=Object.entries(SKILLS).map(([k,v])=>opt(k,v)).join('');
+$('#s-grade').innerHTML=opt(0,'كل الصفوف')+GRADES.map((g,i)=>opt(i+1,'الصف '+g)).join('');
+$('#s-skill').innerHTML=opt('','كل المهارات')+Object.entries(SKILLS).map(([k,v])=>opt(k,v)).join('');
+
+function renderOpts(){
+  document.querySelectorAll('#f-type button').forEach(b=>b.classList.toggle('on',b.dataset.t===ftype));
+  $('#blankHint').hidden=ftype!=='blank';
+  let h='';
+  if(ftype==='mcq'){
+    h='<label>الخيارات (اختر الإجابة الصحيحة)</label>'+fopts.map((o,i)=>`<div class="opt"><input type="radio" name="ans" id="ans${i}" value="${i}"${fans===i?' checked':''} aria-label="الإجابة الصحيحة"><div class="fld"><input class="en" id="opt${i}" data-i="${i}" value="${esc(o)}" placeholder="Option ${'ABCD'[i]}">${MIC(`opt${i}`)}</div></div>`).join('');
+  }else if(ftype==='tf'){
+    h='<label>الإجابة الصحيحة</label><div class="seg" id="tfAns"><button type="button" data-a="0" class="'+(fans===0?'on':'')+'">True ✓</button><button type="button" data-a="1" class="'+(fans===1?'on':'')+'">False ✗</button></div>';
+  }else{
+    h='<label for="blankAns">الإجابة الصحيحة</label><div class="fld"><input id="blankAns" class="en" value="'+esc(typeof fans==='string'?fans:'')+'" placeholder="went">'+MIC('blankAns')+'</div><p class="hint">لقبول أكثر من إجابة افصل بينها بـ / مثل: colour / color</p>';
+  }
+  $('#f-opts').innerHTML=h;
+}
+$('#f-type').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ftype=b.dataset.t;fans=ftype==='blank'?'':0;renderOpts()});
+$('#f-opts').addEventListener('input',e=>{if(e.target.dataset.i!=null)fopts[+e.target.dataset.i]=e.target.value;if(e.target.id==='blankAns')fans=e.target.value});
+$('#f-opts').addEventListener('change',e=>{if(e.target.name==='ans')fans=+e.target.value});
+$('#f-opts').addEventListener('click',e=>{const b=e.target.closest('#tfAns button');if(b){fans=+b.dataset.a;renderOpts()}});
+
+function resetForm(){
+  editing=null;ftype='mcq';fopts=['','','',''];fans=0;$('#f-text').value='';$('#f-err').textContent='';
+  $('#formTitle').textContent='سؤال جديد';$('#saveBtn').textContent='حفظ السؤال';$('#cancelBtn').hidden=true;renderOpts();
+}
+function loadForm(q){
+  editing=q.id;ftype=q.type;$('#f-grade').value=q.grade;$('#f-skill').value=q.skill;$('#f-text').value=q.text;
+  fopts=q.type==='mcq'?[...q.options,'','','',''].slice(0,4):['','','',''];fans=q.answer;
+  $('#formTitle').textContent='تعديل السؤال';$('#saveBtn').textContent='حفظ التعديل';$('#cancelBtn').hidden=false;$('#f-err').textContent='';
+  renderOpts();$('#form').scrollIntoView({behavior:'smooth',block:'start'});$('#f-text').focus({preventScroll:true});
+}
+$('#cancelBtn').addEventListener('click',resetForm);
+
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=$('#f-text').value.trim(),err=$('#f-err');
+  if(!text){err.textContent='اكتب نص السؤال أولاً.';return}
+  let options=[],answer=fans;
+  if(ftype==='mcq'){
+    const filled=fopts.map(o=>o.trim());
+    if(filled.filter(Boolean).length<2){err.textContent='اكتب خيارين على الأقل.';return}
+    if(!filled[fans]){err.textContent='الخيار المحدد كإجابة صحيحة فارغ.';return}
+    options=[];filled.forEach((o,i)=>{if(o){if(i===fans)answer=options.length;options.push(o)}});
+  }else if(ftype==='tf'){options=['True','False'];answer=fans===1?1:0}
+  else{answer=String(fans||'').trim();if(!answer){err.textContent='اكتب الإجابة الصحيحة.';return}}
+  const old=editing&&qs.find(q=>q.id===editing);
+  const d={text,type:ftype,options,answer,grade:+$('#f-grade').value,skill:$('#f-skill').value,createdAt:old?old.createdAt:Date.now()};
+  if(old)d.updatedAt=Date.now();
+  const btn=$('#saveBtn');btn.disabled=true;err.textContent='';
+  try{if(editing)await store.put(editing,d);else await store.add(d);const g=d.grade,s=d.skill;resetForm();$('#f-grade').value=g;$('#f-skill').value=s;$('#f-text').focus()}
+  catch(x){err.textContent=x&&x.code==='quota_exceeded'?'امتلأت قاعدة البيانات، احذف بعض الأسئلة.':'تعذّر الحفظ. تأكد من صلاحية التعديل وحاول مرة أخرى.'}
+  btn.disabled=false;
+});
+
+/* ---------- list ---------- */
+['#s-text','#s-skill'].forEach(s=>$(s).addEventListener('input',renderList));
+$('#s-grade').addEventListener('change',e=>{gradeF=+e.target.value;render()});
+
+function ansText(q){return q.type==='blank'?q.answer:(q.options[q.answer]??'')}
+function filtered(){
+  const t=norm($('#s-text').value),sk=$('#s-skill').value;
+  return qs.filter(q=>(!gradeF||q.grade===gradeF)&&(!sk||q.skill===sk)&&(!t||norm(q.text).includes(t)||(q.options||[]).some(o=>norm(o).includes(t))));
+}
+function renderSel(){
+  const ids=new Set(qs.map(q=>q.id));[...sel].forEach(id=>{if(!ids.has(id))sel.delete(id)});
+  $('#selbar').innerHTML=qs.length?`<span>المحدد للتصدير: <b>${sel.size}</b></span><button data-s="all">تحديد الظاهر</button><button data-s="none">إلغاء التحديد</button>${sel.size?'<button data-s="go">تصدير المحدد ←</button>':''}`:'';
+}
+function renderList(){
+  const rows=filtered();
+  renderSel();
+  $('#count').textContent=qs.length?`يظهر ${rows.length} من ${qs.length} سؤال`:'';
+  if(!qs.length){
+    $('#list').innerHTML=`<div class="empty"><b>البنك فارغ</b>ابدأ بكتابة أول سؤال من النموذج${canEdit?'، أو أضف أسئلة أمثلة لتجربة البرنامج.<div class="acts" style="justify-content:center"><button class="btn alt" id="seedBtn">أضف 8 أسئلة أمثلة</button></div>':'.'}</div>`;
+    return;
+  }
+  if(!rows.length){$('#list').innerHTML='<div class="empty"><b>لا توجد نتائج</b>غيّر البحث أو الفلاتر.</div>';return}
+  $('#list').innerHTML=rows.map(q=>{
+    const ops=q.type==='blank'?`<span class="op ok">${esc(q.answer)}</span>`:(q.options||[]).map((o,i)=>`<span class="op${i===q.answer?' ok':''}">${esc(o)}</span>`).join('');
+    const acts=!canEdit?'':delAsk===q.id
+      ?`<button class="x" data-a="del2" data-id="${esc(q.id)}">نعم، احذف</button><button data-a="nodel">تراجع</button>`
+      :`<button data-a="edit" data-id="${esc(q.id)}">تعديل</button><button class="x" data-a="del" data-id="${esc(q.id)}">حذف</button>`;
+    return `<article class="q${sel.has(q.id)?' sel':''}" style="--c:${GCOL[(q.grade||1)-1]}"><input type="checkbox" class="pick" data-pick="${esc(q.id)}" ${sel.has(q.id)?'checked':''} aria-label="تحديد للتصدير"><div class="chips"><span class="chip">الصف ${esc(GRADES[q.grade-1]||'')}</span><span class="chip">${esc(SKILLS[q.skill]||q.skill)}</span><span class="chip">${esc(TYPES[q.type]||'')}</span></div><p class="qt en">${esc(q.text)}</p><div class="ops">${ops}</div><div class="qa">${acts}</div></article>`;
+  }).join('');
+}
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='seedBtn'){b.disabled=true;let t=Date.now();for(const s of SAMPLES){try{await store.add({...s,createdAt:t--})}catch(x){}}return}
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='edit'){const q=qs.find(q=>q.id===id);if(q)loadForm(q)}
+  if(a==='del'){delAsk=id;renderList()}
+  if(a==='nodel'){delAsk=null;renderList()}
+  if(a==='del2'){delAsk=null;try{await store.del(id);if(editing===id)resetForm()}catch(x){status('تعذّر الحذف.')}}
+});
+
+$('#list').addEventListener('change',e=>{const id=e.target.dataset.pick;if(id==null)return;e.target.checked?sel.add(id):sel.delete(id);e.target.closest('.q').classList.toggle('sel',e.target.checked);renderSel()});
+$('#selbar').addEventListener('click',e=>{const s=e.target.dataset.s;if(!s)return;
+  if(s==='all')filtered().forEach(q=>sel.add(q.id));if(s==='none')sel.clear();
+  if(s==='go'){$('#x-src').value='sel';setView('export');return}
+  renderList()});
+
+/* ---------- dictation (English only) ---------- */
+function setTarget(id){micFor=id;const on=!!dict&&dict.active();document.querySelectorAll('.mic').forEach(b=>b.classList.toggle('live',on&&b.dataset.for===id));$('#fmic').classList.toggle('live',on&&fmicOn)}
+function dmsg(t){$('#dict').textContent=t;const f=$('#fdict');f.textContent=t;f.hidden=!t}
+/* tidy dictated text: spoken punctuation, capitals, end mark (? for questions, . for sentences) */
+let dictLang='en';
+const QW=/^(what|where|who|whom|whose|when|why|how|which|is|are|am|was|were|do|does|did|can|could|will|would|shall|should|may|might|must|have|has|had|isn't|aren't|don't|doesn't|didn't|can't|won't)\b/i;
+/* live: still being spoken, so no end mark yet */
+function fmtDict(raw,prev,lang,live){
+  let t=String(raw||'').trim();if(!t)return '';
+  if(lang==='en'){
+    t=t.replace(/\s*\b(question mark)\b/gi,'?').replace(/\s*\b(exclamation (mark|point))\b/gi,'!')
+       .replace(/\s*\b(full stop|period)\b/gi,'.').replace(/\s*\bcomma\b/gi,',')
+       .replace(/\s*\b(new line|next line)\b\s*/gi,'\n');
+    t=t.replace(/\bi\b(?=('m|'ve|'ll|'d)?\b)/g,'I');
+    const startNew=!prev||/[.!?]["')\]]*$|\n$/.test(prev);
+    if(startNew)t=t.replace(/^(\W*)([a-z])/,(m,a,b)=>a+b.toUpperCase());
+    t=t.replace(/([.!?]\s+|\n)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+    if(!live&&!/[.!?,:;_)\]"']$/.test(t)){
+      const last=t.split(/[.!?\n]\s*/).filter(Boolean).pop()||t;
+      const sentStart=startNew||/[.!?\n]/.test(t);
+      if(sentStart&&QW.test(last.trim()))t+='?';
+      else if(sentStart&&last.trim().split(/\s+/).length>=3)t+='.';
+    }
+  }else{
+    t=t.replace(/\s*علامة استفهام/g,'؟').replace(/\s*علامة تعجب/g,'!').replace(/\s*(فاصلة|فارزة)/g,'،').replace(/\s*(سطر جديد)\s*/g,'\n');
+    if(!live&&!/[.!؟،:]$/.test(t)&&/^(هل|ما|ماذا|لماذا|متى|أين|وين|كيف|شلون|شنو|منو|من|كم|أي)\s/.test(t))t+='؟';
+  }
+  return t;
+}
+/* the words appear in the box while they are spoken; run = the box, its text before, and what was said so far */
+let run=null;
+function dictWrite(text,done,live){
+  const el=document.getElementById(micFor);if(!el)return;
+  if(!run||run.el!==el||run.shown!==el.value)run={el,base:el.value.replace(/\s+$/,''),said:'',shown:el.value};
+  const all=(run.said+' '+text).trim(),t=fmtDict(all,run.base,dictLang,live);
+  if(done)run.said=all;
+  if(!t)return;
+  el.value=run.base&&!/^[.,?!،؟]/.test(t)?run.base+' '+t:run.base+t;run.shown=el.value;
+  el.scrollTop=el.scrollHeight;
+  if(done||!live)el.dispatchEvent(new Event('input',{bubbles:true}));
+}
+/* end of dictation: add the end mark, unless the teacher has edited the text meanwhile */
+function dictEnd(){
+  const r=run;run=null;
+  if(!r||r.el.value!==r.shown||!document.contains(r.el))return;
+  const t=fmtDict(r.said||r.shown.slice(r.base.length),r.base,dictLang,false);
+  if(t)r.el.value=r.base&&!/^[.,?!،؟]/.test(t)?r.base+' '+t:r.base+t;
+  r.el.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function initDict(){
+  dict.onPartial(({text})=>{if(text)dictWrite(text,false,true)});
+  dict.onFinal(({text})=>{if(text)dictWrite(text,true,true)});
+  dict.onState(({state,reason})=>{
+    if(state==='idle'){dictEnd();document.querySelectorAll('.mic').forEach(b=>b.classList.remove('live'));fmicOn=false;dmsg('');
+      if(reason==='not_granted')dmsg('اسمح للتطبيق باستخدام المايكروفون من إعدادات الجوال.');
+      else if(reason==='nomatch')dmsg('ما سمعت شيئاً، اضغط المايك وحاول مرة ثانية.');
+      else if(reason==='network')dmsg('الإملاء يحتاج إنترنت، تأكد من الاتصال.');
+      else if(reason==='unavailable'){document.body.classList.add('nomic');dict=null}
+      else if(reason==='rate_limited'||reason==='upstream_error')dmsg('تعذّر الإملاء الآن، حاول بعد قليل.');
+      if(reason&&reason!=='done'&&reason!=='stopped')setTimeout(()=>{if(!dict||!dict.active())$('#fdict').hidden=true},4000);
+    }else{dmsg('🎙️ تكلّم الآن…');setTarget(micFor)}
+  });
+}
+/* floating mic: dictates into whichever text box was tapped last (English boxes in English, Arabic boxes in Arabic) */
+let lastBox=null,fmicOn=false;
+document.addEventListener('focusin',e=>{const t=e.target;if(t.matches('textarea,input:not([type]),input[type=text],input[type=search]'))lastBox=t});
+$('#fmic').innerHTML=MICSVG+'<span>إملاء</span>';
+$('#fmic').addEventListener('pointerdown',e=>e.preventDefault());
+$('#fmic').addEventListener('click',()=>{
+  if(!dict)return;
+  if(dict.active()){dict.stop().catch(()=>{});return}
+  if(!lastBox||!document.contains(lastBox)){dmsg('اضغط أولاً على الخانة اللي تريد تكتب بيها، بعدين اضغط المايك.');setTimeout(()=>{if(!dict.active())$('#fdict').hidden=true},3500);return}
+  if(!lastBox.id)lastBox.id='box'+Math.random().toString(36).slice(2,8);
+  dictEnd();micFor=lastBox.id;fmicOn=true;
+  const lang=lastBox.classList.contains('en')?'en':'ar';dictLang=lang;
+  dict.start({language:lang}).then(()=>setTarget(micFor)).catch(()=>{fmicOn=false});
+  dmsg(lang==='en'?'🎙️ تكلّم بالإنجليزي…':'🎙️ تكلّم بالعربي…');setTarget(micFor);
+});
+$('#form').addEventListener('click',e=>{
+  const b=e.target.closest('.mic');if(!b||!dict)return;
+  const id=b.dataset.for;
+  if(dict.active()&&micFor===id){dict.stop().catch(()=>{});return}
+  dictEnd();micFor=id;fmicOn=false;dictLang='en';
+  dict.start({language:'en'}).then(()=>setTarget(id)).catch(x=>{
+    if(x&&x.code==='not_granted')$('#dict').textContent='المايكروفون غير مسموح لهذه الصفحة.';
+    else if(x&&x.code==='unavailable'){document.body.classList.add('nomic');dict=null}
+  });
+  setTarget(id);document.getElementById(id)?.focus();
+});
+
+/* ---------- export (PDF / Word) ---------- */
+const SEC={mcq:'Choose the correct answer.',tf:'Write (True) or (False).',blank:'Fill in the blanks.'};
+const ROMAN=['Q1','Q2','Q3'];
+let lastList=null;
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+$('#x-date').value=today();
+function xList(){
+  let l=$('#x-src').value==='sel'?qs.filter(q=>sel.has(q.id)):filtered();
+  if($('#x-shuf').checked){if(!lastList||lastList.key!==l.map(q=>q.id).join())lastList={key:l.map(q=>q.id).join(),l:shuffle(l)};l=lastList.l}
+  return l;
+}
+function blankify(t){return esc(t).replace(/_{2,}/g,'____________')}
+function paperHTML(){
+  const tpl=document.querySelector('input[name=tpl]:checked').value,v=id=>esc($('#'+id).value.trim());
+  const list=xList(),mark=tpl==='work'?0:(+$('#x-mark').value||0);
+  const groups=['mcq','tf','blank'].map(t=>list.filter(q=>q.type===t)).filter(g=>g.length);
+  const total=list.length*mark;
+  let h='';
+  if(tpl==='exam'){
+    h+=`<table class="hd ar" dir="rtl"><tr><td style="text-align:right;width:50%">جمهورية العراق<br>وزارة التربية<br>${v('x-dir')}<br>${v('x-school')}</td><td style="text-align:left;width:50%">المادة: اللغة الإنكليزية<br>الصف: ${v('x-class')}<br>الزمن: ${v('x-time')}<br>التاريخ: ${v('x-date')}</td></tr></table>
+    <h3>${v('x-title')}</h3>
+    <div class="info ar" dir="rtl"><span>اسم الطالب: ..................................................</span><span>الشعبة: ..........</span>${total?`<span>الدرجة: ...... / ${total}</span>`:''}</div>`;
+  }else if(tpl==='quiz'){
+    h+=`<table class="hd ar" dir="rtl"><tr><td style="text-align:right">${v('x-school')} · ${v('x-class')}</td><td style="text-align:left">التاريخ: ${v('x-date')}</td></tr></table>
+    <h3>${v('x-title')||'اختبار قصير'} — English Quiz</h3>
+    <div class="info ar" dir="rtl"><span>الاسم: ..........................................</span>${total?`<span>الدرجة: ..... / ${total}</span>`:''}</div>`;
+  }else{
+    h+=`<h3 style="font-family:'Times New Roman',serif;direction:ltr">English Worksheet</h3>
+    <div class="info ar" dir="rtl"><span>الاسم: ..........................................</span><span>${v('x-class')}</span><span>التاريخ: ${v('x-date')}</span></div>`;
+  }
+  if(!list.length)h+='<p class="ar" style="text-align:center;color:#777;margin:40px 0">لا توجد أسئلة. حدّد أسئلة من القائمة أو غيّر مصدر الأسئلة.</p>';
+  groups.forEach((g,gi)=>{
+    h+=`<div class="sec" dir="ltr"><h4><span>${ROMAN[gi]}: ${SEC[g[0].type]}</span>${mark?`<span>(${g.length*mark} marks)</span>`:''}</h4><ol>`;
+    g.forEach(q=>{
+      if(q.type==='mcq')h+=`<li>${blankify(q.text)}<div class="abcd">${q.options.map((o,i)=>`<span>${'abcd'[i]}) ${esc(o)}</span>`).join('')}</div></li>`;
+      else if(q.type==='tf')h+=`<li>${esc(q.text)} &nbsp;( ................ )</li>`;
+      else h+=`<li>${/_{2,}/.test(q.text)?blankify(q.text):esc(q.text)+' ____________'}</li>`;
+    });
+    h+='</ol></div>';
+  });
+  if(list.length)h+=`<p class="foot">Good Luck</p>${$('#x-teacher').value.trim()?`<p class="ar" style="text-align:left">المعلم/ة: ${v('x-teacher')}</p>`:''}`;
+  if($('#x-key').checked&&list.length){
+    h+='<div class="key" dir="ltr"><h4 style="margin:0 0 8px">Answer Key</h4>';
+    groups.forEach((g,gi)=>{h+=`<p style="margin:4px 0"><b>${ROMAN[gi]}:</b> ${g.map((q,i)=>`${i+1}) ${esc(q.type==='mcq'?'abcd'[q.answer]+' - '+q.options[q.answer]:ansText(q))}`).join(' &nbsp; ')}</p>`});
+    h+='</div>';
+  }
+  return{h,n:list.length};
+}
+function renderExport(){
+  document.querySelectorAll('.tpl').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+  const{h,n}=paperHTML();$('#paper').innerHTML=h;
+  $('#x-count').textContent=`${n} سؤال في الورقة`;
+}
+$('#v-export').addEventListener('input',e=>{if(!e.target.closest('.paper'))renderExport()});
+$('#v-export').addEventListener('change',e=>{if(e.target.id==='x-shuf')lastList=null;renderExport()});
+function fname(ext){return (($('#x-title').value.trim()||'English')+' - '+($('#x-class').value.trim()||'')).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.'+ext}
+async function save(filename,data,btn){
+  const err=$('#x-err');err.textContent='';
+  if(!dl){err.textContent='حفظ الملفات غير متاح هنا.';return}
+  try{await dl.save({filename,data})}
+  catch(x){if(!(x&&(x.code==='declined'||x.code==='cancelled')))err.textContent='تعذّر حفظ الملف.'}
+}
+$('#x-doc').addEventListener('click',()=>{
+  const{h}=paperHTML();
+  const css=[...document.styleSheets].flatMap(s=>{try{return[...s.cssRules]}catch(e){return[]}}).filter(r=>r.selectorText&&r.selectorText.startsWith('.paper ')).map(r=>r.cssText.replace(/\.paper /g,'')).join('\n');
+  const doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Exam</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>@page{size:A4;margin:1.8cm}body{font-family:"Times New Roman",serif;font-size:13pt}${css}.abcd span{margin-right:28px}.info{border:1px solid #000;padding:6px}</style></head><body>${h}</body></html>`;
+  save(fname('doc'),new Blob(['﻿',doc],{type:'application/msword'}));
+});
+let h2p=null;
+/* PDF library: the app's own copy first, then the public CDN (used on the web version) */
+function loadH2P(){
+  const one=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=()=>window.html2pdf?ok(window.html2pdf):no();s.onerror=()=>{s.remove();no()};document.head.appendChild(s)});
+  return h2p||(h2p=one('html2pdf.bundle.min.js').catch(()=>one('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js')).catch(e=>{h2p=null;throw e}))}
+$('#x-pdf').addEventListener('click',async e=>{
+  const b=e.currentTarget;b.disabled=true;const t=b.textContent;b.textContent='جارٍ تجهيز PDF…';
+  try{
+    const lib=await loadH2P();
+    const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;width:794px';
+    box.innerHTML=`<div class="paper" style="box-shadow:none;max-width:none;width:794px">${paperHTML().h}</div>`;document.body.appendChild(box);
+    await document.fonts.ready;
+    const blob=await lib().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.96},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['li','h4']}}).from(box.firstChild).outputPdf('blob');
+    box.remove();
+    await save(fname('pdf'),blob);
+  }catch(x){$('#x-err').textContent='تعذّر إنشاء PDF، جرّب تنزيل Word.'}
+  b.disabled=false;b.textContent=t;
+});
+
+/* ---------- quiz ---------- */
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(){return qs.filter(q=>(!quiz.grade||q.grade===quiz.grade)&&(!quiz.skill||q.skill===quiz.skill))}
+function renderQuiz(){
+  const el=$('#v-quiz');
+  if(!quiz)quiz={stage:'setup',grade:gradeF,skill:'',n:10};
+  if(quiz.stage==='setup'){
+    const p=pool().length;
+    el.innerHTML=`<div class="card"><h2>اختبار قصير</h2><p class="hint" style="margin-bottom:8px">اختر الصف والمهارة وعدد الأسئلة، ثم سلّم الجهاز للطالب.</p>
+    <div class="row2"><div><label for="z-grade">الصف</label><select id="z-grade">${opt(0,'كل الصفوف')+GRADES.map((g,i)=>opt(i+1,'الصف '+g)).join('')}</select></div>
+    <div><label for="z-skill">المهارة</label><select id="z-skill">${opt('','كل المهارات')+Object.entries(SKILLS).map(([k,v])=>opt(k,v)).join('')}</select></div></div>
+    <label>عدد الأسئلة</label><div class="seg" id="z-n">${[5,10,20].map(n=>`<button type="button" data-n="${n}" class="${quiz.n===n?'on':''}">${n}</button>`).join('')}</div>
+    <p class="hint">المتوفر لهذا الاختيار: ${p} سؤال</p>
+    <div class="acts"><button class="btn go" id="z-start" ${p?'':'disabled'}>ابدأ الاختبار</button></div></div>`;
+    $('#z-grade').value=quiz.grade;$('#z-skill').value=quiz.skill;
+    return;
+  }
+  if(quiz.stage==='run'){
+    const q=quiz.list[quiz.i],done=quiz.picked!=null;
+    const pct=Math.round(quiz.i/quiz.list.length*100);
+    let body='';
+    if(q.type==='blank'){
+      body=`<div class="opt" style="direction:ltr"><input id="z-blank" class="en" style="font-size:22px;padding:14px" ${done?'disabled':''} value="${esc(quiz.typed||'')}" placeholder="Type your answer"></div>${done?'':'<div class="acts"><button class="btn go" id="z-check">تحقق</button></div>'}`;
+    }else{
+      body=`<div class="choices">${q.options.map((o,i)=>{let c='';if(done){if(i===q.answer)c=' ok';else if(i===quiz.picked)c=' bad'}return `<button class="ch${c}" data-i="${i}" ${done?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`;
+    }
+    const fb=done?(quiz.right?'<div class="fb ok">أحسنت! إجابة صحيحة 🎉</div>':`<div class="fb bad">الإجابة الصحيحة: <bdi class="en">${esc(ansText(q).split('/')[0])}</bdi></div>`):'<div class="fb"></div>';
+    el.innerHTML=`<div class="card"><div class="prog"><i style="width:${pct}%"></i></div><div class="chips"><span class="chip">سؤال ${quiz.i+1} من ${quiz.list.length}</span><span class="chip">${esc(SKILLS[q.skill]||'')}</span><span class="chip">الصف ${esc(GRADES[q.grade-1]||'')}</span></div>
+    <p class="qbig en">${esc(q.text)}</p>${body}${fb}${done?`<div class="acts"><button class="btn" id="z-next">${quiz.i+1<quiz.list.length?'السؤال التالي':'عرض النتيجة'}</button></div>`:''}</div>`;
+    if(!done&&q.type==='blank')$('#z-blank').focus();
+    return;
+  }
+  const tot=quiz.list.length,sc=quiz.score,wrong=quiz.wrong;
+  const msg=sc===tot?'ممتاز! كل الإجابات صحيحة':sc>=tot*.7?'عمل رائع!':sc>=tot*.5?'جيد، واصل التدريب':'تحتاج مزيداً من التدريب';
+  el.innerHTML=`<div class="card center"><h2>${msg}</h2><div class="score">${sc}/${tot}</div><div class="prog"><i style="width:${Math.round(sc/tot*100)}%"></i></div>
+  ${wrong.length?`<div class="review"><b>راجع هذه الأسئلة:</b><ul>${wrong.map(q=>`<li><bdi class="en">${esc(q.text)}</bdi> ← <bdi class="en" style="color:var(--ok);font-weight:700">${esc(ansText(q))}</bdi></li>`).join('')}</ul></div>`:''}
+  <div class="acts" style="justify-content:center"><button class="btn go" id="z-again">اختبار جديد بنفس الإعدادات</button><button class="btn alt" id="z-setup">تغيير الإعدادات</button></div></div>`;
+}
+function startQuiz(){quiz.list=shuffle(pool()).slice(0,quiz.n).map(q=>q.type==='mcq'?shuffleOpts(q):q);quiz.i=0;quiz.score=0;quiz.wrong=[];quiz.picked=null;quiz.typed='';quiz.stage='run';renderQuiz()}
+function shuffleOpts(q){const idx=shuffle(q.options.map((_,i)=>i));return{...q,options:idx.map(i=>q.options[i]),answer:idx.indexOf(q.answer)}}
+function answer(v){
+  const q=quiz.list[quiz.i];
+  if(q.type==='blank'){quiz.typed=v;quiz.right=String(q.answer).split('/').map(norm).includes(norm(v));quiz.picked=v}
+  else{quiz.picked=v;quiz.right=v===q.answer}
+  if(quiz.right)quiz.score++;else quiz.wrong.push(q);
+  renderQuiz();
+}
+$('#v-quiz').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.n){quiz.n=+b.dataset.n;renderQuiz()}
+  else if(b.id==='z-start'||b.id==='z-again')startQuiz();
+  else if(b.id==='z-setup'){quiz.stage='setup';renderQuiz()}
+  else if(b.classList.contains('ch'))answer(+b.dataset.i);
+  else if(b.id==='z-check'){const v=$('#z-blank').value.trim();if(v)answer(v)}
+  else if(b.id==='z-next'){quiz.i++;quiz.picked=null;quiz.typed='';if(quiz.i>=quiz.list.length)quiz.stage='end';renderQuiz()}
+});
+$('#v-quiz').addEventListener('change',e=>{if(e.target.id==='z-grade')quiz.grade=+e.target.value;if(e.target.id==='z-skill')quiz.skill=e.target.value;renderQuiz()});
+$('#v-quiz').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='z-blank'){const v=e.target.value.trim();if(v)answer(v)}});
+
+/* ---------- exam template ---------- */
+const TK='english-bank-exam';
+const TT={passage:'قطعة قراءة / صح أو خطأ',choose:'اختر الكلمة الصحيحة بين القوسين',match:'توصيل List A مع List B',wordbox:'أكمل بالكلمات من الصندوق',missing:'الكلمات الناقصة (بعمودين)',pics:'اكتب الكلمة تحت الصورة',letter:'اكتب الحرف الناقص (مع صور)',rewrite:'أعد كتابة الجملة',list:'أسئلة حرة مع سطر إجابة',writing:'إنشاء (Writing)'};
+const TDEF={
+ passage:{title:'Read the passage then answer the questions by (True) or (False):',passage:'',item:{t:'',a:'T'}},
+ choose:{title:'Choose the correct word between the brackets.',item:{t:'',o:'',a:''}},
+ match:{title:'Match the questions in list A to their responses in list B',item:{q:'',a:''}},
+ pics:{title:'Write the correct words under the pictures?',words:'',item:{img:'',a:''}},
+ letter:{title:'Write the missing letter?',item:{img:'',w:'',a:''}},
+ rewrite:{title:'Re-write the sentence using capital letters and punctuation marks.',item:{t:'',a:''}},
+ list:{title:'Answer the following questions.',item:{t:'',a:''}},
+ wordbox:{title:'Vocabulary: Use the words in the box to complete the sentences.',words:'',item:{t:'',a:''}},
+ missing:{title:'Fill in the blanks with the missing words or letters .',item:{t:'',a:''}},
+ writing:{title:'Writing : Write about yourself and your family',lines:0,item:null}
+};
+const TF={
+ passage:[{k:'t',ph:'Iraq is a country in Asia.',c:'w2'},{k:'a',tf:1}],
+ choose:[{k:'t',ph:'Peter ___ from England.',c:'w2'},{k:'o',ph:'are / is',c:'w1'},{k:'a',ph:'الجواب',c:'w1'}],
+ match:[{k:'q',ph:'List A: What\'s your name?',c:'w1'},{k:'a',ph:'List B: My name is Ali.',c:'w1'}],
+ pics:[{k:'img'},{k:'a',ph:'الكلمة الصحيحة (للمفتاح)',c:'w1'}],
+ letter:[{k:'img'},{k:'w',ph:'_urkey',c:'w1'},{k:'a',ph:'الحرف',c:'w1'}],
+ rewrite:[{k:'t',ph:'ali is from Iraq.',c:'w1'},{k:'a',ph:'Ali is from Iraq.',c:'w1'}],
+ list:[{k:'t',ph:'What is your name?',c:'w2'},{k:'a',ph:'الجواب',c:'w1'}],
+ wordbox:[{k:'t',ph:'A ___ comes from a seed.',c:'w2'},{k:'a',ph:'الجواب',c:'w1'}],
+ missing:[{k:'t',ph:'long x short, thick x',c:'w2'},{k:'a',ph:'الجواب',c:'w1'}],
+ writing:[]
+};
+const THEAD={grade:'5th',date:'  /  / 2024',attempt:'First attempt',top:'In the name of Allah, the most Gracious the most merciful',title:'Mid – Year Examination in English',school1:'Primary school',school2:'',teacher:''};
+function tSample(){return{head:{...THEAD},key:false,secs:[
+ {type:'passage',title:TDEF.passage.title,note:'(choose5)',marks:'10M',passage:'Iraq is a country in South West Asia. The capital is Baghdad. There are two famous river, the Tigris and Euphrates. In Iraq, People speak Arabic and Kurdish. The Iraqi flag is red, white and black with green Arabic writing Allahu Akbar (God is the greatest) in the middle. There are lots of interesting places to see like Babylon, the Marshes, Malwiya Minaret, the Zagros mountains and Bekhal waterfall',
+  items:[{t:'Iraq is a country in the south west Asia.',a:'T'},{t:'London is the Capital of Iraq.',a:'F'},{t:'The Tigris and Euphrates are famous rivers in Iraq.',a:'T'},{t:'People in Iraq speak Arabic and English.',a:'F'},{t:'The Iraqi flag is red and yellow.',a:'F'},{t:'There are lots of interesting places to see like Babylon.',a:'T'}]},
+ {type:'choose',title:TDEF.choose.title,note:'',marks:'10M',items:[{t:'Peter ___ from England.',o:'are / is',a:'is'},{t:'___ am from Iraq.',o:'she / I',a:'I'},{t:'Mr.Hadi ___ home at 6 O\'clok.',o:'leave / leaves',a:'leaves'},{t:'___ is Iraq?',o:'Where / When',a:'Where'},{t:'I ___ breakfast at 7 o\'clock.',o:'has / have',a:'have'},{t:'I want to ___ in the English language.',o:'studying / study',a:'study'}]},
+ {type:'match',title:TDEF.match.title,note:'',marks:'10M',order:[5,2,4,1,3,0],items:[{q:'What\'s your name?',a:'My name is Haider .'},{q:'Where are pandas from?',a:'China.'},{q:'Is Dalia from Egypt?',a:'Yes, she is.'},{q:'What language do you speak?',a:'I speak Arabic.'},{q:'What time do you get up?',a:'I get up at 7 o\'clock.'},{q:'What colour is the Iraqi flag?',a:'It\'s black, white, red and green'}]},
+ {type:'pics',title:TDEF.pics.title,note:'',marks:'10M',words:'Cook, Macaroni , Twelve O\'clok, Masgouf, Panda',items:[{img:'',a:'Twelve O\'clock'},{img:'',a:'Cook'},{img:'',a:'Macaroni'},{img:'',a:'Masgouf'},{img:'',a:'Panda'}]},
+ {type:'letter',title:TDEF.letter.title,note:'',marks:'10M',items:[{img:'',w:'_urkey',a:'T'},{img:'',w:'_aq',a:'Ir'},{img:'',w:'Fr_nce',a:'a'},{img:'',w:'Egy_t',a:'p'},{img:'',w:'Ital_',a:'y'}]},
+ {type:'rewrite',title:TDEF.rewrite.title,note:'',marks:'10M',items:[{t:'ali is from Iraq.',a:'Ali is from Iraq.'}]}
+]}}
+function tSample5m(){return{head:{grade:'5th',date:'  /   . 202',attempt:'',top:'In the name of Allah, the most Gracious the most merciful',title:'A Monthly Examination in English',school1:'',school2:'Primary school',teacher:''},key:false,secs:[
+ {type:'passage',title:'Read the passage then answer the questions by ( True ) or ( False ):',note:'(Choose5 )',marks:'10M',ar:'',img:'',tfw:'True/False',passage:'Butterflies are insects. They have four wings. Before you see a butterfly it start its life as an egg and then changes into caterpillar. After that, the caterpillar slowly changes into a beautiful adult butterfly. Most caterpillars eat plants and most butterflies eat the nectar (like honey) from flowers.',
+  items:[{t:'Butterflies are insects.',a:'T'},{t:'They have two wings.',a:'F'},{t:'A butterfly starts its life as an egg.',a:'T'},{t:'The caterpillar changes into a beautiful bee.',a:'F'},{t:'Most caterpillars eat grass.',a:'F'},{t:'Most butterflies eat nectar from flowers.',a:'T'}]},
+ {type:'choose',title:'Choose the correct word between the brackets .',note:'(Choose 5 )',marks:'10M',ar:'',items:[{t:'___ time is it?',o:'What / when',a:'What'},{t:'Mr. Hadi ___ breakfast at 7 o\'clock.',o:'have / has',a:'has'},{t:'I___ at 6 o\'clock.',o:'gets up / get up',a:'get up'},{t:'When ___ you cook?',o:'does / do',a:'do'},{t:'Dove ___ a famous symbole for peace .',o:'is / are',a:'is'},{t:'He ___ the zoo at 8 o\'clock.',o:'opens / open',a:'opens'}]},
+ {type:'match',sub:true,title:'Match the sentences in list A to their responses in list B',note:'',marks:'10 M',ar:'',order:[1,4,0,2,3],items:[{q:'How many wings do flies have?',a:'They have two wings.'},{q:'Horse is..',a:'fast.'},{q:'Dogs are..',a:'friendly.'},{q:'How many legs do spiders have?',a:'They have eight legs.'},{q:'Doves are famous symbole..',a:'for peace.'}]},
+ {type:'letter',title:'Write the missing letters :',note:'(Choose 5)',marks:'10M',ar:'',items:[{img:'',w:'sh-r-',a:'shark'},{img:'',w:'p-rr-t',a:'parrot'},{img:'',w:'l-dyb-rd',a:'ladybird'},{img:'',w:'-nak-',a:'snake'},{img:'',w:'f-o-',a:'frog'},{img:'',w:'h--',a:'hen'}]},
+ {type:'pics',title:'Vocabulary: Write the correct words under the pictures.',note:'( Choose 5 )',marks:'10M',ar:'',words:'(Lazy, dangerous, cook, wash clothes, playful, clean)',items:[{img:'',a:'cook'},{img:'',a:'lazy'},{img:'',a:'wash clothes'},{img:'',a:'clean'},{img:'',a:'playful'},{img:'',a:'dangerous'}]},
+ {type:'rewrite',title:'Re-Write the sentence using capital letters and punctuation marks.',note:'',marks:'10 M',ar:'',items:[{t:'does she cook on sunday yes she does',a:'Does she cook on Sunday? Yes, she does.'}]}
+]}}
+function tSample6m(){return{head:{grade:'6th',date:'  /   . 2021',attempt:'',top:'In the name of Allah, the most Gracious the most merciful',title:'A Monthly Examination in English',school1:'Primary school',school2:'',teacher:''},key:false,secs:[
+ {type:'passage',title:'Read the passage, then write (True) or (false) for the sentences.',note:'(5 Only)',marks:'5 M',ar:'',img:'',tfw:'True/False',passage:'Wood comes from trees. Some house are made from wood and so is a lot of furniture. Paper is usually made from wood too. Rubber comes from a tree called the rubber tree. Car tyres are made from rubber. Cotton comes from a planet. The English word "cotton" comes from Arabic word "kutun". Leather is used for many things such as shoes, boots, jackets and bags. Today most leather comes from cows. Wool is a very warm and cool material too. Cashmere is a very soft and expensive wool and comes from cashmere goats. These come from many countries, including Iraq.',
+  items:[{t:'The word "cotton" comes from the Arabic word "kutun".',a:'T'},{t:'Paper is usually made from cotton.',a:'F'},{t:'All furniture is made from wood.',a:'F'},{t:'Wool comes from sheep, goats and even rabbits.',a:'T'},{t:'Rubber comes from a tree.',a:'T'},{t:'Most leather comes from cows.',a:'T'}]},
+ {type:'passage',sub:true,title:'Answer with (True) or (False)',note:'(5 Only)',marks:'5M',ar:'',img:'',tfw:'True/False',passage:'',items:[{t:'The Ancient Egyptians didn\'t know how to make paper.',a:'F'},{t:'Paper is all around us at home and in the classroom.',a:'T'},{t:'Only three things are made from paper.',a:'F'},{t:'I am using paper now.',a:'T'},{t:'The first paper was made in China.',a:'F'},{t:'Conserve means to look after.',a:'T'}]},
+ {type:'choose',title:'Choose the correct answer between the brackets :',note:'( 5 only )',marks:'10M',ar:'',items:[{t:'jeans ( are made of / is made of) denim.',o:'',a:'are made of'},{t:'I often (work / am working) for many hours.',o:'',a:'work'},{t:'The blue scarf is made of cotton (but / and) it is very soft.',o:'',a:'and'},{t:'I have ( two / too) Friends.',o:'',a:'two'},{t:'My father buys a (big black metal / big metal black) watch.',o:'',a:'big black metal'},{t:'(These / This) shirts are too small',o:'',a:'these'}]},
+ {type:'match',sub:true,title:'Match the questions in list A with their answers in list B :',note:'',marks:'10M',ar:'',order:[3,0,4,2,1],items:[{q:'Whats the jug is made of?',a:'It\'s made of glass.'},{q:'Can I help you?',a:'Yes, please. I\'m looking for some boots.'},{q:'Where\'s the play area?',a:'It\'s on the ground floor.'},{q:'What phone would you like?',a:'I\'d like a banana phone.'},{q:'Do you want rain boots or leather ones?',a:'Leather boots, please.'}]},
+ {type:'wordbox',title:'Vocabulary: Use the words in the box to complete the sentences.',note:'',marks:'5 M',ar:'',words:'[Money, ground, papyrus, floor, plant]',items:[{t:'The ancient Egyptian made paper from ___',a:'papyrus'},{t:'In the mall, children fashion is on the 1st ___',a:'floor'},{t:'Some___ is made from cotton mixed with other materials.',a:'money'},{t:'A ___ Comes from a seed.',a:'plant'},{t:'Oil comes from the___',a:'ground'}]},
+ {type:'choose',sub:true,title:'Choose the correct word between the brackets.',note:'(5 only)',marks:'5 M',ar:'',items:[{t:'T.Shirt is made of (wool/ cotton)',o:'',a:'cotton'},{t:'Bands are made of (wood/ rubber)',o:'',a:'rubber'},{t:'A spoon is made of (wood / rubber)',o:'',a:'wood'},{t:'A saucepan is made of (glass / metal)',o:'',a:'metal'},{t:'A pot is made from (clay / leather)',o:'',a:'clay'},{t:'sweater is made of (wool/ denim)',o:'',a:'wool'}]},
+ {type:'missing',title:'Fill in the blanks with the missing words or letters .',note:'(5 only )',marks:'5M',ar:'',items:[{t:'long x short, thick x',a:'thin'},{t:'towel, cotton ; keys',a:'metal'},{t:'I am, I\'m ; she is',a:'she\'s'},{t:'plain, colourful ; cheap',a:'expensive'},{t:'This, these ; that',a:'those'},{t:'read, reading ; cook',a:'cooking'}]},
+ {type:'rewrite',sub:true,title:'Re-write the sentence using capital letters and punctuation marks',note:'',marks:'5 M',ar:'',items:[{t:'does rubber come from a tree',a:'Does rubber come from a tree?'}]},
+ {type:'writing',title:'Writing : Write about yourself and your family',note:'',marks:'10M',ar:'',lines:0,items:[]}
+]}}
+function tSample4f(){return{head:{grade:'4th',date:'   /     2025',attempt:'First attempt',top:'In The Name Of Allah',title:'Final Examination',school1:'',school2:'Primary school',teacher:''},key:false,secs:[
+ {type:'passage',title:'Read the passage and write (✓) or (✗)',note:'(only 2)',marks:'2M',ar:'اقرأ القطعة ثم اجب ب (✓) او (✗) لاثنين فقط',img:'',tfw:'✓/✗',passage:'My name is Nadia. I am 9. I am older than Lina. She’s my best friend. I have long black hair. Lina is 8. She is in grade 3 at school. Her favourite lesson is English and her favourite colour is red.',
+  items:[{t:'Nadia is 8.',a:'F'},{t:'Lina is Nadia’s best friend.',a:'T'},{t:'Nadia has short black hair.',a:'F'}]},
+ {type:'choose',title:'Choose the correct word between brackets:',note:'(only 2)',marks:'2M',ar:'اختر الإجابة الصحيحة من بين الاقواس فقط لاثنين:',items:[{t:'My favourite lesson ___ English.',o:'are / is',a:'is'},{t:'___ are the cakes?',o:'How much / How many',a:'How much'},{t:'___ is my school.',o:'This / These',a:'This'}]},
+ {type:'match',sub:true,title:'Match between list (A) and list (B).',note:'',marks:'1M',ar:'صل بين القائمتين لواحدة فقط',order:[1,0],items:[{q:'Can I help you?',a:'I want an orange juice.'},{q:'What is your name?',a:'My name is Ali.'}]},
+ {type:'pics',title:'Write the correct word under each picture.',note:'',marks:'3M',ar:'اكتب الكلمة الصحيحة تحت كل صورة',words:'(tunnel – cookies – watermelon)',items:[{img:'',a:'cookies'},{img:'',a:'watermelon'},{img:'',a:'tunnel'}]},
+ {type:'rewrite',title:'Re-write the following sentence using capital letters and punctuation marks.',note:'',marks:'2M',ar:'اعد كتابة الجملة الاتية باستخدام الحروف الكبيرة وعلامات التنقيط .',items:[{t:'do not stand on the swing',a:'Do not stand on the swing.'}]}
+]}}
+function newSec(t){const d=TDEF[t],s={type:t,title:d.title,note:'',marks:'10M',ar:'',items:d.item?[{...d.item}]:[]};if('passage' in d){s.passage='';s.img='';s.tfw='True/False'}if('words' in d)s.words='';if('lines' in d)s.lines=d.lines;return s}
+function blankOf(p){const b=JSON.parse(JSON.stringify(p));b.secs.forEach(s=>{const it=TDEF[s.type].item;s.items=it?s.items.map(()=>({...it})):[];['passage','img','words'].forEach(k=>{if(k in s)s[k]=''});delete s.order});return b}
+/* templates: each has a name, a page style and a sample paper (a blank paper is the sample with the content cleared). New templates are added here. */
+const TLIST={
+ mid:{name:'الخامس - امتحان نصف السنة (مربعات)',style:'mid',sample:tSample},
+ m5:{name:'الخامس - امتحان شهري',style:'monthly',sample:tSample5m},
+ m6:{name:'السادس - امتحان شهري (A و B)',style:'monthly',sample:tSample6m},
+ f4:{name:'الرابع - امتحان آخر السنة (مع العربي)',style:'final4',sample:tSample4f}
+};
+/* the teacher's own templates: the layout and headings of a paper, without its questions */
+const UK='english-bank-tpls';
+let myT=(()=>{try{const a=JSON.parse(localStorage.getItem(UK));return Array.isArray(a)?a:[]}catch(e){return[]}})();
+function myTsync(){Object.keys(TLIST).forEach(k=>{if(TLIST[k].own)delete TLIST[k]});myT.forEach(t=>TLIST[t.key]={name:'⭐ '+t.name,style:t.style,own:true,sample:()=>JSON.parse(JSON.stringify(t.paper))})}
+myTsync();
+function myTsave(){try{localStorage.setItem(UK,JSON.stringify(myT));return true}catch(e){return false}}
+function myTadd(p,name){const b=blankOf(p);['id','tpl','name','style'].forEach(k=>delete b[k]);b.secs.forEach(s=>delete s.un);
+  const t={key:'u'+pid(),name,style:p.style||(TLIST[p.tpl]||TLIST.mid).style,paper:b};myT.push(t);myTsync();if(!myTsave()){myT.pop();myTsync();return null}return t}
+function tBlank(){return blankOf(tSample())}
+const PK='english-bank-papers',PC='english-bank-paper-cur';
+const pid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let papers=(()=>{
+  try{const a=JSON.parse(localStorage.getItem(PK));if(Array.isArray(a)&&a.length)return a}catch(e){}
+  let old=null;try{old=JSON.parse(localStorage.getItem(TK))}catch(e){}
+  return[{...(old||tSample()),id:pid(),tpl:'mid',name:'الخامس - نصف السنة'},
+    {...tSample5m(),id:pid(),tpl:'m5',name:'الخامس - الشهر الثاني'},
+    {...tSample6m(),id:pid(),tpl:'m6',name:'السادس - امتحان شهري'},
+    {...tSample4f(),id:pid(),tpl:'f4',name:'الرابع - آخر السنة'}];
+})();
+let exam=(()=>{let c=null;try{c=localStorage.getItem(PC)}catch(e){}return papers.find(p=>p.id===c)||papers[0]})();
+let tAsk=false,pAsk=false,pNew=false,pMsg='',pTAsk=false,pTpl='';
+function tSave(){try{localStorage.setItem(PK,JSON.stringify(papers));localStorage.setItem(PC,exam.id);$('#t-err').textContent=''}catch(e){$('#t-err').textContent='الذاكرة ممتلئة: صغّر الصور أو احذف بعض الأوراق، التعديلات الأخيرة لم تُحفظ.'}}
+const note=(t,bad)=>`<p style="margin:12px 0 0;padding:10px 12px;border-radius:12px;background:${bad?'#ffe9e4':'#e7f7ec'};color:#1b1b3a;line-height:1.7">${esc(t)}</p>`;
+function pBar(){
+  return `<div class="panel"><h2>أوراقي <small style="font:500 14px Tajawal;color:var(--soft)">(${papers.length})</small></h2><div id="p-msg" role="status">${pMsg}</div>
+  <label for="p-sel">الورقة المفتوحة</label><select id="p-sel">${papers.map(p=>`<option value="${esc(p.id)}"${p===exam?' selected':''}>${esc(p.name||'بدون اسم')}</option>`).join('')}</select>
+  <label for="p-name">اسم الورقة</label><input id="p-name" value="${esc(exam.name||'')}" placeholder="مثال: السادس - الشهر الأول">
+  <p class="hint">القالب: ${esc((TLIST[exam.tpl]||TLIST.mid).name)}</p>
+  <div class="acts" style="margin-top:10px"><button type="button" class="btn go" data-pact="new">+ ورقة جديدة</button><label class="btn" id="p-imp" style="margin:0;cursor:pointer">📄 استيراد من PDF<input type="file" id="p-pdf" accept="application/pdf" hidden></label><button type="button" class="btn alt" data-pact="mk-tpl">حفظ كقالب</button><button type="button" class="btn alt" data-pact="copy">نسخ الورقة</button><button type="button" class="btn alt" data-pact="del" style="color:var(--bad)">${pAsk?'تأكيد حذف الورقة':'حذف الورقة'}</button></div>
+  
+  ${pNew?`<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:4px"><label for="p-tpl">اختر القالب</label><select id="p-tpl">${Object.entries(TLIST).map(([k,v])=>`<option value="${esc(k)}"${k===pTpl?' selected':''}>${esc(v.name)}</option>`).join('')}</select>
+  <div class="acts" style="margin-top:10px"><button type="button" class="btn" data-pact="mk-blank">ورقة فارغة</button><button type="button" class="btn alt" data-pact="mk-sample"${TLIST[pTpl]&&TLIST[pTpl].own?' hidden':''}>بأسئلة المثال</button><button type="button" class="btn alt" data-pact="del-tpl" style="color:var(--bad)"${TLIST[pTpl]&&TLIST[pTpl].own?'':' hidden'}>${pTAsk?'تأكيد حذف القالب':'حذف القالب'}</button><button type="button" class="btn alt" data-pact="cancel">إلغاء</button></div></div>`:''}</div>`;
+}
+function pAct(a){
+  if(a!=='del')pAsk=false;if(a!=='del-tpl')pTAsk=false;pMsg='';
+  if(a==='mk-tpl'){const t=myTadd(exam,exam.name||'قالبي');pMsg=note(t?'انحفظ القالب «'+t.name+'». تلقاه في «+ ورقة جديدة» بعلامة ⭐.':'الذاكرة ممتلئة، لم يُحفظ القالب.',!t)}
+  if(a==='del-tpl'){if(!pTAsk)pTAsk=true;else{pTAsk=false;const k=pTpl,st=(TLIST[k]||TLIST.mid).style;papers.forEach(p=>{if(p.tpl===k){p.style=st;p.tpl='mid'}});myT=myT.filter(t=>t.key!==k);myTsync();myTsave();pTpl=''}}
+  if(a==='new'){pNew=!pNew}
+  if(a==='cancel'){pNew=false}
+  if(a==='mk-blank'||a==='mk-sample'){
+    const k=$('#p-tpl').value,T=TLIST[k]||TLIST.mid,base=a==='mk-blank'?blankOf(T.sample()):T.sample();
+    exam={...base,id:pid(),tpl:k,style:T.style,name:'ورقة جديدة '+(papers.length+1)};papers.push(exam);pNew=false;
+  }
+  if(a==='copy'){exam={...JSON.parse(JSON.stringify(exam)),id:pid(),name:(exam.name||'ورقة')+' (نسخة)'};papers.push(exam)}
+  if(a==='del'){
+    if(!pAsk){pAsk=true}
+    else{pAsk=false;papers=papers.filter(p=>p!==exam);if(!papers.length)papers.push({...tBlank(),id:pid(),tpl:'mid',name:'ورقة جديدة'});exam=papers[0]}
+  }
+  tSave();renderTpl();
+  if(a==='mk-blank'||a==='mk-sample'||a==='copy'){const n=$('#p-name');n.focus();n.select()}
+}
+const LET='abcdefghijklmnopqrstuvwxyz';
+function mOrder(s){if(!s.order||s.order.length!==s.items.length||s.order.some(i=>i>=s.items.length))s.order=shuffle(s.items.map((_,i)=>i));return s.order}
+function tStyle(){return exam.style||(TLIST[exam.tpl]||TLIST.mid).style}
+/* question labels: Q1/, or Q2-A / then Q2-B / for a part that belongs to the question before it */
+function tLabels(){
+  let q=0,sub=0;
+  return exam.secs.map((s,i)=>{
+    if(s.sub&&i>0){sub++;return`Q${q}-${LET[sub].toUpperCase()} /`}
+    q++;sub=0;const n=exam.secs[i+1];return n&&n.sub?`Q${q}-A /`:`Q${q}/`;
+  });
+}
+function tBody(s){
+  const it=s.items,st=tStyle(),sep=st==='mid'?'.':'-',bl=st==='monthly'?'………..':st==='final4'?'-------':'------------';
+  const fill=t=>esc(t).replace(/_{2,}/g,bl);
+  const li=(i,h)=>`<div class="eli"><span class="eno">${i+1}${sep}</span> ${h}</div>`;
+  if(s.type==='passage')return(s.passage?`<div class="epw">${s.img?`<img class="epimg" src="${s.img}" alt="">`:''}<p class="epass">${esc(s.passage)}</p></div>`:'')+it.map((x,i)=>li(i,esc(x.t))).join('');
+  if(s.type==='choose')return it.map((x,i)=>li(i,fill(x.t)+(x.o?` (${esc(x.o)})`:''))).join('');
+  if(s.type==='wordbox')return(s.words?`<p class="ewords">${/^[\[(]/.test(s.words.trim())?esc(s.words):'( '+esc(s.words)+' )'}</p>`:'')+it.map((x,i)=>li(i,/_{2,}/.test(x.t)?fill(x.t):esc(x.t)+' '+bl)).join('');
+  if(s.type==='missing')return`<div class="ecols">${it.map((x,i)=>li(i,fill(x.t)+(/_{2,}/.test(x.t)?'':' '+bl))).join('')}</div>`;
+  if(s.type==='list')return it.map((x,i)=>li(i,esc(x.t)+'<div class="eline" style="margin-left:0"></div>')).join('');
+  if(s.type==='writing')return'<div class="eline"></div>'.repeat(Math.max(0,+s.lines||0));
+  if(s.type==='rewrite')return it.map((x,i)=>`<p class="erw">${it.length>1?(i+1)+') ':''}${esc(x.t)}</p><div class="eline"></div><div class="eline"></div>`).join('');
+  if(s.type==='match'){const o=mOrder(s);return`<table class="emt"><tr><th>List A</th><th>List B</th></tr>${it.map((x,i)=>`<tr><td><span class="eno">${i+1}${sep}</span> ${esc(x.q)}</td><td><span class="eno">${LET[i]} -</span> ${esc(it[o[i]].a)}</td></tr>`).join('')}</table>`}
+  if(s.big&&it.length===1&&it[0].img)return`<img src="${it[0].img}" alt="" style="display:block;max-width:72%;max-height:330px">`;
+  const img=x=>x.img?`<img src="${x.img}" alt="">`:'<div class="eph"></div>';
+  if(s.type==='pics')return(s.words?`<p class="ewords">${/^[\[(]/.test(s.words.trim())?esc(s.words):'( '+esc(s.words)+' )'}</p>`:'')+`<div class="ecells">${it.map((x,i)=>`<div class="ecell">${img(x)}<span class="eno">${i+1}${sep}</span> ………………</div>`).join('')}</div>`;
+  if(s.type==='letter')return`<div class="ecells">${it.map((x,i)=>`<div class="ecell">${img(x)}<span class="eno">${i+1}${sep}</span> ${esc(x.w)}</div>`).join('')}</div>`;
+  return'';
+}
+function tKey(s){
+  const it=s.items;
+  if(s.type==='writing')return'';
+  if(s.type==='passage'){const w=(s.tfw||'True/False').split('/');return it.map((x,i)=>`${i+1}) ${x.a==='F'?w[1]:x.a==='T'?w[0]:esc(x.a||'……')}`).join(' &nbsp; ')}
+  if(s.un)return it.map((_,i)=>`${i+1}- ……`).join(' &nbsp; ');
+  if(s.type==='match'){const o=mOrder(s);return it.map((_,i)=>`${i+1}-${LET[o.indexOf(i)]}`).join(' &nbsp; ')}
+  return it.map((x,i)=>`${i+1}) ${esc(x.a||'')}`).join(' &nbsp; ');
+}
+function tPaper(){
+  const h=exam.head,e=esc,st=tStyle(),lb=tLabels();
+  const gr=e(h.grade).replace(/^(\d+)(st|nd|rd|th)$/i,'$1<sup>$2</sup>');
+  let o=`<table class="exh"><tr><td>Grade: ${gr}<br>Date: ${e(h.date)}${h.attempt?'<br>'+e(h.attempt):''}</td><td class="c">${e(h.top)}<br>${e(h.title)}</td><td class="r">${e(h.school1)}${h.school2?'<br>'+e(h.school2):''}</td></tr></table>${st==='monthly'?'<div class="estar"></div>':''}<div class="exb">`;
+  exam.secs.forEach((s,i)=>{
+    const nx=exam.secs[i+1];
+    o+=`<div class="esec${nx&&nx.sub?' hasub':''}${s.sub?' issub':''}" data-lb="${e(lb[i].replace(/\s*\/$/,''))}"${s.brk&&i?' data-brk="1"':''}><div class="eqt"><span>${lb[i]} ${e(s.title)}</span><span class="emk">${s.note?e(s.note)+' ':''}${s.marks?`(${e(s.marks)})`:''}</span></div>${s.ar?`<div class="ear" dir="rtl">${e(s.ar)}</div>`:''}${tBody(s)}</div>`;
+  });
+  o+='</div>';
+  if(st==='mid'){if(h.teacher)o+=`<p class="etch">TEACHER OF ENGLISH : ${e(h.teacher)}</p>`}
+  else o+=`<div class="efoot">${st==='monthly'?'<span class="egl">Good luck</span>':'<span></span>'}<span class="etch2">Teacher of English${st==='final4'?': '+e(h.teacher):`<br><i>${e(h.teacher)}</i>`}</span></div>`;
+  return o;
+}
+function tKeyHTML(){
+  const lb=tLabels(),h=exam.head;
+  return`<div class="ekey"><h3 class="ekh">Answer Key</h3><p class="eks">${esc(h.title)} · Grade: ${esc(h.grade)}</p>${exam.secs.map((s,i)=>{const k=tKey(s);return k?`<p><b>${lb[i].replace(/\s*\/$/,'')}:</b> ${k}</p>`:''}).join('')}</div>`;
+}
+/* ---- A4 pagination: the paper is cut into real A4 pages (794 x 1122 px); a question moves whole to the next page
+   when it does not fit, and is split between its lines only when it is bigger than half a page ---- */
+const PW=794,PH=1122;
+function tPages(){
+  const st=tStyle(),m=document.createElement('div');
+  m.style.cssText=`position:fixed;left:-30000px;top:0;width:${PW}px;visibility:hidden`;
+  m.innerHTML=`<div class="exam s-${st} page${tCls()}" style="height:auto">${tPaper()}</div>`;
+  document.body.appendChild(m);
+  const root=m.firstChild,cs=getComputedStyle(root),px=k=>parseFloat(cs[k])||0;
+  const padT=px('paddingTop'),padB=px('paddingBottom');
+  const avail=PH-padT-padB-px('borderTopWidth')-px('borderBottomWidth');
+  const exb=root.querySelector('.exb'),secs=[...exb.children];
+  const headHTML=[...root.children].filter(c=>c.compareDocumentPosition(exb)&Node.DOCUMENT_POSITION_FOLLOWING).map(c=>c.outerHTML).join('');
+  const footEls=[...root.children].filter(c=>exb.compareDocumentPosition(c)&Node.DOCUMENT_POSITION_FOLLOWING);
+  const headH=exb.offsetTop-padT;
+  const footH=footEls.length?root.scrollHeight-padB-(exb.offsetTop+exb.offsetHeight):0;
+  const tops=secs.map(s=>s.offsetTop),secH=secs.map((s,i)=>(i<secs.length-1?tops[i+1]:exb.scrollHeight-(parseFloat(getComputedStyle(exb).paddingBottom)||0))-tops[i]);
+  const exbExtra=Math.max(0,exb.offsetHeight-secH.reduce((a,b)=>a+b,0));
+  const pages=[];let cur={secs:[],lb:[]},used=headH+exbExtra;pages.push(cur);
+  const newPage=()=>{cur={secs:[],lb:[]};pages.push(cur);used=exbExtra};
+  secs.forEach((s,i)=>{
+    const h=secH[i];
+    if(s.dataset.brk&&cur.secs.length)newPage();
+    if(!cur.lb.includes(s.dataset.lb))cur.lb.push(s.dataset.lb);
+    if(used+h<=avail){cur.secs.push(s.outerHTML);used+=h;return}
+    if(h>avail*0.5&&avail-used>140){
+      const kids=[...s.children],kt=kids.map(k=>k.offsetTop),base=kt[0]||0;
+      let part=[],partTop=base;
+      kids.forEach((k,j)=>{
+        const bottom=(j<kids.length-1?kt[j+1]:s.offsetHeight)-partTop;
+        if(part.length&&used+bottom>avail){cur.secs.push(`<div class="${s.className}">${part.join('')}</div>`);newPage();cur.lb.push(s.dataset.lb+' (تكملة)');part=[];partTop=kt[j]}
+        part.push(k.outerHTML);
+      });
+      const rest=s.offsetHeight-partTop;cur.secs.push(`<div class="${s.className}">${part.join('')}</div>`);used+=rest;return;
+    }
+    if(cur.secs.length){cur.lb.pop();newPage();cur.lb.push(s.dataset.lb)}
+    cur.secs.push(s.outerHTML);used+=h;
+  });
+  const footHTML=footEls.map(c=>c.outerHTML).join('');
+  /* the footer may use the bottom margin; if it still does not fit, take the last question along with it so no side holds the footer alone */
+  if(footHTML&&used+footH>avail+30){
+    if(cur.secs.length>1&&cur.secs.length===cur.lb.length){const s=cur.secs.pop(),l=cur.lb.pop();newPage();cur.secs.push(s);cur.lb.push(l)}
+    else newPage();
+  }
+  m.remove();
+  const out=pages.map((p,i)=>`${i===0?headHTML:''}<div class="exb">${p.secs.join('')}</div>${i===pages.length-1?footHTML:''}`);
+  return{pages:out,st,lbs:pages.map(p=>p.lb)};
+}
+function pageCountText(n,key){
+  const t=n===1?'الورقة: وجه واحد':n===2?'الورقة: وجهين (ورقة وحدة وجه وظهر)':`الورقة: ${n} أوجه`;
+  return t+(key?' + ورقة مفتاح الإجابة لحالها':'');
+}
+function tPagesHTML(){
+  const{pages,st,lbs}=tPages(),all=[...pages.map(h=>({h,k:0}))];
+  if(exam.key)all.push({h:tKeyHTML(),k:1});
+  return{st,n:pages.length,html:all.map((p,i)=>`<div class="pglab">${p.k?'ورقة مفتاح الإجابة (منفصلة)':`الوجه ${i+1} من ${pages.length}: <bdi dir="ltr">${(lbs[i]||[]).filter(Boolean).map(esc).join('، ')}</bdi>`}</div><div class="exam s-${st} page${tCls()}${p.k?' keypage':''}">${p.h}</div>`).join('')};
+}
+function tFit(){const w=$('#t-prev').clientWidth-24;const z=w>0?Math.min(1,w/794):1;$('#t-paper').style.zoom=z}
+function tPreview(){const r=tPagesHTML();$('#t-paper').className='pages';$('#t-paper').innerHTML=r.html;$('#t-pinfo').textContent=pageCountText(r.n,exam.key);$('#t-key').checked=!!exam.key;$('#t-dense').checked=!!exam.dense;$('#t-ff').value=TFONTS[exam.ff]?exam.ff:'';$('#t-fz').value=exam.fz||'';tFit()}
+/* question fonts: '' keeps the template's own font */
+const TFONTS={'':{n:'خط القالب (الأصلي)'},andika:{n:'Andika - خط مدرسي واضح',f:'QAndika", "Andika'},comic:{n:'Comic - خط الأطفال',f:'QComic", "Comic Neue'},hand:{n:'Hand - خط يدوي',f:'QHand", "Patrick Hand'},
+  calibri:{n:'Calibri',f:null},arial:{n:'Arial',f:null},times:{n:'Times New Roman',f:null}};
+function tCls(){return (exam.dense?' dense':'')+(TFONTS[exam.ff]&&exam.ff?' ff-'+exam.ff:'')+(exam.fz?' fz-'+exam.fz:'')}
+function tFontLoad(){const f=TFONTS[exam.ff];if(!f||!f.f||!document.fonts)return Promise.resolve();
+  return Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 16px "${f.f}"`).catch(()=>{}))).catch(()=>{})}
+function tEditor(){
+  const h=exam.head,hf=(k,l)=>`<div><label>${l}</label><input class="en" data-h="${k}" value="${esc(h[k])}"></div>`;
+  let o=pBar()+`<div class="panel"><h2>ترويسة الورقة</h2><div class="row2">${hf('grade','الصف Grade')}${hf('date','التاريخ Date')}</div><div class="row2">${hf('attempt','الدور')}${hf('school1','المرحلة')}</div>${hf('school2','اسم المدرسة')}${hf('top','السطر الأول (البسملة)')}${hf('title','عنوان الامتحان')}${hf('teacher','اسم المعلم')}</div>`;
+  const lb=tLabels();
+  exam.secs.forEach((s,si)=>{
+    const f=TF[s.type];
+    o+=`<div class="panel"${s.sub?' style="margin-inline-start:18px;border-inline-start:4px solid #c00000"':''}><div class="eshd"><b>${lb[si].replace(/\s*\/$/,'')}</b><span class="chip">${TT[s.type]}</span><span class="sp"></span><button type="button" data-act="up" data-s="${si}" ${si?'':'disabled'} aria-label="لأعلى">↑</button><button type="button" data-act="down" data-s="${si}" ${si<exam.secs.length-1?'':'disabled'} aria-label="لأسفل">↓</button><button type="button" class="x" data-act="delsec" data-s="${si}">${tAsk===si?'تأكيد الحذف':'حذف'}</button></div>
+    <label>نص السؤال</label><input class="en" data-s="${si}" data-k="title" value="${esc(s.title)}">
+    <div class="row2"><div><label>ملاحظة</label><input class="en" data-s="${si}" data-k="note" value="${esc(s.note)}" placeholder="(choose 5)"></div><div><label>الدرجة</label><input class="en" data-s="${si}" data-k="marks" value="${esc(s.marks)}" placeholder="10M"></div></div>
+    ${si?`<label class="chk"><input type="checkbox" data-s="${si}" data-k="sub"${s.sub?' checked':''}> فرع من السؤال اللي قبله (يصير A و B)</label><label class="chk"><input type="checkbox" data-s="${si}" data-k="brk"${s.brk?' checked':''}> ابدأ هذا السؤال بوجه جديد (صفحة جديدة)</label>`:''}
+    <label>ترجمة عربية تحت السؤال (اختياري)</label><input data-s="${si}" data-k="ar" value="${esc(s.ar||'')}" placeholder="مثال: اقرأ القطعة ثم أجب">
+    ${'passage' in s?`<label>نص القطعة (اختياري)</label><textarea class="en" rows="5" data-s="${si}" data-k="passage">${esc(s.passage)}</textarea>
+      <div class="erow" style="margin-top:8px"><label class="eimg">${s.img?`<img src="${s.img}" alt="">`:'+ صورة'}<input type="file" accept="image/*" hidden data-s="${si}" data-k="img"></label>${s.img?`<button type="button" class="edel" data-act="delimg" data-s="${si}" aria-label="حذف الصورة">×</button>`:''}<span class="hint" style="flex:1">صورة جنب القطعة (اختياري)</span>
+      <select data-s="${si}" data-k="tfw" style="width:auto">${['True/False','Yes/No','✓/✗','T/F'].map(w=>`<option${(s.tfw||'True/False')===w?' selected':''}>${w}</option>`).join('')}</select></div>`:''}
+    ${'words' in s?`<label>الكلمات بين القوسين</label><input class="en" data-s="${si}" data-k="words" value="${esc(s.words)}" placeholder="Cook, Macaroni, Panda">`:''}
+    ${s.type==='writing'?`<label>عدد أسطر الكتابة</label><input type="number" min="0" max="20" data-s="${si}" data-k="lines" value="${+s.lines||0}">`:''}
+    <label${s.type==='writing'?' hidden':''}>الفقرات${s.type==='choose'?' <small style="font-weight:400;color:var(--soft)">(اكتب ___ مكان الفراغ، أو اكتب الأقواس داخل الجملة)</small>':''}${s.type==='missing'?' <small style="font-weight:400;color:var(--soft)">(مثل: long x short, thick x)</small>':''}</label>
+    ${s.items.map((it,ii)=>`<div class="erow"><span class="n">${ii+1}</span>${f.map(c=>c.k==='img'
+      ?`<label class="eimg">${it.img?`<img src="${it.img}" alt="">`:'+ صورة'}<input type="file" accept="image/*" hidden data-s="${si}" data-i="${ii}" data-k="img"></label>`
+      :c.tf?`<select data-s="${si}" data-i="${ii}" data-k="a">${it.a==='T'||it.a==='F'?'':`<option value="${esc(it.a||'')}" selected>${esc(it.a||'؟')}</option>`}<option value="T"${it.a==='T'?' selected':''}>True</option><option value="F"${it.a==='F'?' selected':''}>False</option></select>`
+      :`<input class="en ${c.c}" data-s="${si}" data-i="${ii}" data-k="${c.k}" value="${esc(it[c.k])}" placeholder="${esc(c.ph)}">`).join('')}<button type="button" class="edel" data-act="delitem" data-s="${si}" data-i="${ii}" aria-label="حذف الفقرة">×</button></div>`).join('')}
+    ${s.un?`<div class="erow" style="flex-wrap:wrap;margin-top:8px"><span class="hint" style="flex-basis:100%">الأجوبة مرتبة مثل ما هي بالـ PDF. اختر جواب كل سؤال حتى يطلع المفتاح صحيح:</span>${s.items.map((_,i)=>`<label style="margin:0;display:flex;align-items:center;gap:4px">${i+1}<select data-pair="${si}" style="width:auto"><option value="">؟</option>${s.items.map((_,j)=>`<option value="${j}"${s.pk&&s.pk[i]===j?' selected':''}>${LET[j]}</option>`).join('')}</select></label>`).join('')}</div>`:''}
+    <div class="acts" style="margin-top:8px"${s.type==='writing'?' hidden':''}><button type="button" class="btn alt" data-act="additem" data-s="${si}">+ فقرة</button>${s.type==='match'?`<button type="button" class="btn alt" data-act="shuf" data-s="${si}">خلط ترتيب List B</button>`:''}</div></div>`;
+  });
+  o+=`<div class="panel"><label for="t-new">إضافة سؤال جديد</label><div class="row2"><select id="t-new">${Object.entries(TT).map(([k,v])=>opt(k,v)).join('')}</select><button type="button" class="btn go" data-act="addsec">إضافة سؤال</button></div></div>`;
+  $('#t-ed').innerHTML=o;
+}
+function renderTpl(){tEditor();tPreview()}
+function shrink(file,most=360){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=most,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)})}
+$('#t-ed').addEventListener('input',e=>{
+  const d=e.target.dataset;if(d.k==='img'||e.target.type==='checkbox')return;
+  if(e.target.id==='p-pdf')return;
+  if(e.target.id==='p-name'){exam.name=e.target.value;const o=$('#p-sel').selectedOptions[0];if(o)o.textContent=exam.name||'بدون اسم';tSave();return}
+  if(d.h){exam.head[d.h]=e.target.value}
+  else if(d.s!=null&&d.k){const s=exam.secs[+d.s];if(d.i!=null)s.items[+d.i][d.k]=e.target.value;else s[d.k]=e.target.value}
+  else return;
+  tSave();tPreview();
+});
+$('#t-ed').addEventListener('change',async e=>{
+  const d=e.target.dataset;
+  if(e.target.id==='p-sel'){exam=papers.find(p=>p.id===e.target.value)||papers[0];pAsk=false;pNew=false;tAsk=false;tSave();renderTpl();return}
+  if(e.target.id==='p-pdf'){const f=e.target.files[0];if(f)pdfImport(f);return}
+  if(e.target.id==='p-tpl'){pTpl=e.target.value;pTAsk=false;renderTpl();return}
+  if(d.pair!=null){const s=exam.secs[+d.pair],v=[...document.querySelectorAll('[data-pair="'+d.pair+'"]')].map(x=>x.value===''?null:+x.value);s.pk=v;
+    if(v.every(x=>x!==null)&&new Set(v).size===v.length){const B=s.items.map(x=>x.a);s.items.forEach((x,i)=>x.a=B[v[i]]);s.order=B.map((_,j)=>v.indexOf(j));delete s.un;delete s.pk}
+    tSave();renderTpl();return}
+  if(d.k==='a'&&e.target.tagName==='SELECT'){exam.secs[+d.s].items[+d.i].a=e.target.value;tSave();tPreview();return}
+  if(d.k==='sub'||d.k==='brk'){exam.secs[+d.s][d.k]=e.target.checked;tSave();renderTpl();return}
+  if(d.k!=='img'||!e.target.files[0])return;
+  try{const u=await shrink(e.target.files[0]),s=exam.secs[+d.s];if(d.i!=null)s.items[+d.i].img=u;else s.img=u;tSave();renderTpl()}catch(x){$('#t-err').textContent='تعذّر قراءة الصورة.'}
+});
+$('#t-ed').addEventListener('click',e=>{
+  const pb=e.target.closest('button[data-pact]');if(pb){pAct(pb.dataset.pact);return}
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const a=b.dataset.act,si=+b.dataset.s,s=exam.secs[si];
+  if(a!=='delsec')tAsk=false;
+  if(a==='up'||a==='down'){const j=a==='up'?si-1:si+1;[exam.secs[si],exam.secs[j]]=[exam.secs[j],exam.secs[si]]}
+  if(a==='delsec'){if(tAsk===si){exam.secs.splice(si,1);tAsk=false}else tAsk=si}
+  if(a==='additem'&&TDEF[s.type].item)s.items.push({...TDEF[s.type].item});
+  if(a==='delitem'){s.items.splice(+b.dataset.i,1);if(!s.items.length)s.items.push({...TDEF[s.type].item})}
+  if(a==='delimg')s.img='';
+  if(a==='shuf')s.order=shuffle(s.items.map((_,i)=>i));
+  if(a==='addsec')exam.secs.push(newSec($('#t-new').value));
+  tSave();renderTpl();
+});
+$('#t-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#t-view button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#t-grid').className='tgrid '+b.dataset.tv;if(b.dataset.tv==='pv')tFit();window.scrollTo(0,0)});
+$('#t-key').addEventListener('change',e=>{exam.key=e.target.checked;tSave();tPreview()});
+$('#t-dense').addEventListener('change',e=>{exam.dense=e.target.checked;tSave();tPreview()});
+$('#t-ff').innerHTML=Object.entries(TFONTS).map(([k,f])=>`<option value="${k}">${esc(f.n)}</option>`).join('');
+$('#t-ff').addEventListener('change',e=>{exam.ff=e.target.value;tSave();tPreview();tFontLoad().then(tPreview)});
+$('#t-fz').addEventListener('change',e=>{exam.fz=e.target.value;tSave();tPreview()});
+window.addEventListener('resize',()=>{if(view==='tpl')tFit()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>tFontLoad()).then(()=>{if(view==='tpl')tPreview()});
+/* ---------- import a PDF paper ---------- */
+let pdfLib=null,pdfBusy=false;
+function loadPdf(){return pdfLib||(pdfLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='pdfread.js';s.onload=()=>ok(window.PdfRead);s.onerror=()=>{pdfLib=null;no(new Error('lib'))};document.head.appendChild(s)}))}
+const PERR={notpdf:'هذا الملف مو PDF.',locked:'هذا الـ PDF مقفول بكلمة مرور. احفظه بدون قفل وجرّب.',broken:'هذا الـ PDF تالف وما ينقرأ.',oldphone:window.AndroidBridge?'حدّث «Android System WebView» من المتجر، ثم جرّب.':'المتصفح قديم. حدّث نظام الجهاز (آيفون: iOS 16.4 أو أحدث)، ثم جرّب.',big:'الملف كبير (أكثر من 40 ميغا). استورد ورقة الامتحان وحدها.',scan:'هذا الـ PDF عبارة عن صور، ما بيه نص ينقرأ. استعمل النسخة المحفوظة من Word.',noq:'ما لقيت أسئلة مرقّمة مثل Q1 و Q2 بهذا الملف.'};
+async function pdfImport(file){
+  if(pdfBusy)return;pdfBusy=true;pMsg=note('جارٍ قراءة الـ PDF…');$('#p-msg').innerHTML=pMsg;
+  try{
+    if(file.size>4e7)throw new Error('big');
+    const lib=await loadPdf(),pages=await lib.read(new Uint8Array(await file.arrayBuffer()));
+    if(!pages.some(p=>p.lines.length>2))throw new Error('scan');
+    const found=lib.exam(pages);if(!found.length||!found.some(p=>p.secs.length))throw new Error('noq');
+    const base=file.name.replace(/\.pdf$/i,'').replace(/[_\s]+/g,' ').trim().slice(0,60)||'ورقة PDF',msgs=[],was=papers.length,wasT=myT.length,wasE=exam;
+    for(const[i,f]of found.entries()){
+      const pic=async(o,big)=>{const g=o.$img;delete o.$img;if(!g)return;const b=await g.blob();if(b)try{o.img=await shrink(b,big?1000:360)}catch(x){}};
+      for(const s of f.secs){await pic(s);for(const it of s.items)await pic(it,s.big);if(!s.items.length&&TDEF[s.type].item)s.items.push({...TDEF[s.type].item})}
+      const name=base+(found.length>1?' ('+(i+1)+')':''),h=f.head,style=/mid/i.test(h.title)?'mid':/final/i.test(h.title)?'final4':'monthly';
+      const p={head:h,key:false,secs:f.secs,id:pid(),tpl:'mid',style,name},t=myTadd(p,name);if(t)p.tpl=t.key;
+      papers.push(p);if(!i)exam=p;
+      const miss=f.secs.map((s,k)=>s.un||s.type!=='writing'&&s.items.some(x=>!x.a)?k:-1).filter(k=>k>=0);
+      const hold=exam;exam=p;const lb=tLabels().map(x=>x.replace(/\s*\/$/,''));exam=hold;
+      msgs.push(`انقرأ «${name}»: ${f.secs.length} أسئلة${f.info.pics?' و'+f.info.pics+' صور':''}، وانحفظ قالبه بعلامة ⭐ في «+ ورقة جديدة». راجعها قبل الطبع.`+(miss.length?` بلا أجوبة كاملة: ${miss.map(k=>lb[k]).join('، ')}.`:'')+(f.info.lost?` ${f.info.lost} صور ما إلها مكان بالقالب.`:''));
+    }
+    tSave();
+    if($('#t-err').textContent){papers.length=was;myT.length=wasT;myTsync();myTsave();exam=wasE;tSave();throw new Error('full')}
+    pMsg=msgs.map(m=>note(m)).join('');pNew=false;pAsk=false;tAsk=false;
+  }catch(x){pMsg=note(x.message==='full'?'الذاكرة ممتلئة: احذف بعض الأوراق ثم استورد.':PERR[x.message]||'تعذّرت قراءة هذا الـ PDF.',true)}
+  pdfBusy=false;renderTpl();
+}
+function tName(ext){return ((exam.head.title||'Exam')+' - '+(exam.head.grade||'')).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.'+ext}
+$('#t-pdf').addEventListener('click',async e=>{
+  const b=e.currentTarget;b.disabled=true;const t=b.textContent;b.textContent='جارٍ تجهيز PDF…';$('#t-err').textContent='';
+  try{
+    const lib=await loadH2P();
+    await tFontLoad();await document.fonts.ready;
+    const box=document.createElement('div');box.className='pdfmode';box.style.cssText='position:fixed;left:-30000px;top:0;width:794px';
+    box.innerHTML=tPagesHTML().html;document.body.appendChild(box);
+    const els=[...box.querySelectorAll('.page')];
+    /* one A4 PDF page for every page of the paper, so the PDF breaks exactly where the preview does */
+    let w=lib().set({margin:0,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:[]}}).from(els[0]).toPdf();
+    for(let i=1;i<els.length;i++){const el=els[i];w=w.get('pdf').then(p=>{p.addPage()}).from(el).toContainer().toCanvas().toPdf()}
+    const blob=await w.outputPdf('blob');
+    box.remove();
+    await save(tName('pdf'),blob);
+    if($('#x-err').textContent){$('#t-err').textContent=$('#x-err').textContent;$('#x-err').textContent=''}
+  }catch(x){$('#t-err').textContent='تعذّر إنشاء PDF، جرّب تنزيل Word.'}
+  b.disabled=false;b.textContent=t;
+});
+$('#t-doc').addEventListener('click',async()=>{
+  /* keep the .exam rules whose extra classes (style, dense, font, size) are all switched on for this paper */
+  const on=new Set(tCls().trim().split(/\s+/).concat('s-'+tStyle()));
+  const css=[...document.styleSheets].flatMap(s=>{try{return[...s.cssRules]}catch(e){return[]}}).filter(r=>{
+    const m=r.selectorText&&r.selectorText.match(/^\.exam((?:\.[\w-]+)*) /);
+    return m&&r.selectorText.split(',').every(p=>{const q=p.trim().match(/^\.exam((?:\.[\w-]+)*) /);return q&&q[1].split('.').filter(Boolean).every(c=>on.has(c))});
+  }).map(r=>r.cssText.replace(/\.exam(\.[\w-]+)* /g,'')).join('\n');
+  const doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Exam</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>@page{size:A4;margin:1.5cm}body{font-family:Calibri,Arial,sans-serif;font-size:12pt}${css}.ecell{display:inline-block;margin-right:14px}.ear{text-align:right}</style></head><body>${[...tPages().pages,...(exam.key?[tKeyHTML()]:[])].join('<br clear="all" style="page-break-before:always">')}</body></html>`;
+  await save(tName('doc'),new Blob(['﻿',doc],{type:'application/msword'}));
+  if($('#x-err').textContent){$('#t-err').textContent=$('#x-err').textContent;$('#x-err').textContent=''}
+});
+
+/* ---------- views ---------- */
+function setView(v){
+  view=v;['bank','tpl','export','quiz'].forEach(k=>{$('#v-'+k).hidden=v!==k;$('#tab-'+k).classList.toggle('on',v===k)});
+  document.body.classList.toggle('quizmode',v==='quiz');
+  if(v==='export'&&!sel.size)$('#x-src').value='filter';
+  if(v==='quiz'&&(!quiz||quiz.stage==='setup')){quiz=null}
+  render();
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setView(b.dataset.v)});
+
+function render(){
+  renderShelf();
+  $('#form').hidden=!canEdit;
+  $('#v-bank').style.gridTemplateColumns=canEdit?'':'minmax(0,1fr)';
+  if(view==='bank')renderList();
+  else if(view==='export')renderExport();
+  else if(view==='tpl'){if(!$('#t-ed').childElementCount)renderTpl();else tPreview()}
+  else if(!quiz||quiz.stage==='setup')renderQuiz();
+}
+renderOpts();
+boot();
+}
+</script>
+
+</body></html>
